@@ -21,6 +21,7 @@ React organizer dashboard for event operations (attendees, companies, agenda, et
 
 | Feature | Path | Notes |
 |---------|------|-------|
+| AdditionalRequirements | `src/features/AdditionalRequirements/` | AR order organizer actions: verify offline payment modal (used by `src/pages/AdditionalRequirementsOrders.jsx`) |
 | Agenda | `src/features/Agenda/` | List + flat edit for speakers/moderators |
 | Attendees | `src/features/Attendees/` | List, create, edit badge, WhatsApp, email drafts, e-badge, report, bulk CSV upload + dry-run validator, event upload history (Attendees tab) |
 | Companies | `src/features/Companies/` | EA list (sort) + create/edit/detail + portal checklist + reminder tab + exhibitor CSV report + engagement funnel + engagement report CSV + company CSV upload history (Uploads page Companies tab) + Reports tab (catalog of all company reports) |
@@ -71,6 +72,7 @@ React organizer dashboard for event operations (attendees, companies, agenda, et
 | Attendee selection bar layout | `ui/AttendeeSelectionBar.jsx` + `ui/AttendeeSelectionSummary.jsx` (count pill, select-all-matching, Clear) + `ui/AttendeeSelectionMoreMenu.jsx` (Active Badge Check/Set overflow) |
 | Event upload history (attendee + company tabs) | `src/pages/AttendeeUploads.jsx` + `ui/UploadsTabs.jsx` + `ui/AttendeeUploadHistoryPanel.jsx` + `ui/CompanyUploadHistoryPanel.jsx` + `src/components/uploadHistory/` |
 | Email page: Category Emails vs Templates guide, meeting template starter | `src/components/email/EmailTabGuide.jsx` + `emailConfigTabs.js` (`EMAIL_TAB_GUIDE`) + `templates/constants/emailTemplateTypes.js` (`MEETING_TEMPLATE_TYPE`, `meeting_` slugs) + `templates/domain/buildNewEmailTemplate.js` |
+| Verify AR offline (pay later / pending) payment | `src/features/AdditionalRequirements/ui/VerifyOfflinePaymentModal.jsx` + `ui/ProofAttachField.jsx` (attach supporting doc) + `hooks/useVerifyOfflinePayment.js` + `api/offlinePaymentApi.js` (POST `/admin/events/:id/additional-requirements/orders/:order_id/verify-offline-payment/`) + `src/pages/AdditionalRequirementsOrders.jsx` |
 | Create EA company / co-exhibitor | `src/features/Companies/ui/CreateCompanyPage.jsx` + `api/companyApi.js` |
 | Edit EA company | `src/features/Companies/ui/EditCompanyPage.jsx` + `domain/buildCompanyPatchFormData.js` (`sponsor_rank`; list rows with a positive rank are yellow) |
 | Company Detail + Setup Progress | `src/features/Companies/ui/CompanyDetailsPage.jsx` + `SetupProgressSection.jsx` |

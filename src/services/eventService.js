@@ -1205,31 +1205,6 @@ export const eventService = {
             console.error('Get E-Badge Jobs Error:', error);
             throw error;
         }
-    },
-
-    async verifyOfflinePayment(eventId, orderId, token) {
-        try {
-            const response = await fetch(`${getApiUrl()}/admin/events/${eventId}/additional-requirements/orders/${orderId}/verify-offline-payment/`, {
-                method: 'POST',
-                headers: {
-                    ...getHeaders(token),
-                    'Content-Type': 'application/json'
-                }
-            });
-
-            if (!response.ok) {
-                let errData;
-                try {
-                    errData = await response.json();
-                } catch (e) {}
-                throw errData || new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            return await response.json();
-        } catch (error) {
-            console.error('Verify Offline Payment Error:', error);
-            throw error;
-        }
     }
 };
 

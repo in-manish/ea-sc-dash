@@ -3,6 +3,19 @@
 # Skill: .agents/skills/project-map/SKILL.md — do not add a third map format.
 
 tasks:
+  ar_verify_offline_payment:
+    files:
+      - src/features/AdditionalRequirements/api/offlinePaymentApi.js
+      - src/features/AdditionalRequirements/domain/offlinePaymentVerification.js
+      - src/features/AdditionalRequirements/hooks/useVerifyOfflinePayment.js
+      - src/features/AdditionalRequirements/ui/VerifyOfflinePaymentModal.jsx
+      - src/features/AdditionalRequirements/ui/ProofAttachField.jsx
+      - src/pages/AdditionalRequirementsOrders.jsx
+    notes: >
+      POST /admin/events/:id/additional-requirements/orders/:order_id/verify-offline-payment/
+      (EA AdminVerifyOfflinePaymentView, organizer only, multipart notes? + offline_payment_reference?
+      file) -> status paid, is_verified true. pay_later/pending unverified orders; proof required:
+      exhibitor upload or the organizer's attached file (replaces existing proof).
   event_settings_theme_color:
     files:
       - src/pages/event-settings/ThemeColorCodeField.jsx
@@ -1239,6 +1252,10 @@ tasks:
       column uses campaignDateLines (Created + Updated; Scheduled first if scheduled).
 
 features:
+  AdditionalRequirements:
+    root: src/features/AdditionalRequirements/
+    entry: src/pages/AdditionalRequirementsOrders.jsx
+    verify_offline_api: POST /admin/events/:id/additional-requirements/orders/:order_id/verify-offline-payment/
   Attendees:
     root: src/features/Attendees/
     entry: src/pages/Attendees.jsx
