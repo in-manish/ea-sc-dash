@@ -49,7 +49,8 @@ export const getGroupedFields = (attendee) => {
         professionalFields.push(
             field('Exhibitor ID', attendee.exhibitor_id),
             field('Parent Exhibitor ID', attendee.parent_exhibitor_id),
-            field('Is POC', attendee.is_poc ? 'Yes' : 'No')
+            field('Is POC', attendee.is_poc ? 'Yes' : 'No'),
+            field('POC Login Email', attendee.poc_login_email)
         );
     }
 
@@ -69,7 +70,8 @@ export const getGroupedFields = (attendee) => {
 
     registrationFields.push(
         field('Upload ID', attendee.upload_id),
-        field('EVC ID', attendee.evc_id)
+        field('EVC ID', attendee.evc_id),
+        field('SnapCard Linked', attendee.is_sc_linked == null ? null : (attendee.is_sc_linked ? 'Yes' : 'No'))
     );
 
     return {

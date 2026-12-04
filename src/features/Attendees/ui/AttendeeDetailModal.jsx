@@ -8,6 +8,7 @@ import {
 import { exhibitorPasswordResetPayload } from '../../Companies/domain/exhibitorPasswordResetPayload';
 import ExhibitorPasswordResetControl from '../../Companies/ui/ExhibitorPasswordResetControl';
 import ChangeExhibitorPocControl from './ChangeExhibitorPocControl';
+import EditPocLoginControl from './EditPocLoginControl';
 
 const AttendeeDetailModal = ({
     attendee,
@@ -128,6 +129,14 @@ const AttendeeDetailModal = ({
                             description="Resets the exhibitor portal password for this POC."
                             buttonClassName="btn btn-secondary flex items-center gap-2 disabled:opacity-50"
                             disabledTitle="Only an exhibitor or co-exhibitor POC can reset the portal password"
+                        />
+                    )}
+                    {attendee.is_poc && eventId && token && (
+                        <EditPocLoginControl
+                            eventId={eventId}
+                            token={token}
+                            attendee={attendee}
+                            onSaved={onPocChanged}
                         />
                     )}
                     {singleSelectedChangePocCandidate([attendee], 'selected') && eventId && token && (

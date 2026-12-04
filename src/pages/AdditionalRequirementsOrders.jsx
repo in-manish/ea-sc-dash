@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { eventService } from '../services/eventService';
@@ -8,6 +8,9 @@ import {
     normalizeAdditionalRequirement,
     formatTaxLabel,
 } from './event-settings/exhibitorPortalDefaults';
+import { useVerifyOfflinePayment } from '../features/AdditionalRequirements/hooks/useVerifyOfflinePayment';
+import { isVerifyCandidate, markOrderVerified } from '../features/AdditionalRequirements/domain/offlinePaymentVerification';
+import VerifyOfflinePaymentModal from '../features/AdditionalRequirements/ui/VerifyOfflinePaymentModal';
 
 const STATUS_OPTIONS = [
     { value: 'cart', label: 'Cart' },
@@ -57,7 +60,7 @@ const CopyableId = ({ value, label }) => {
 };
 
 const AdditionalRequirementsOrders = ({ eventId }) => {
-    const { token } = useAuth();
+    const { token, logout } = useAuth();
     const [searchParams, setSearchParams] = useSearchParams();
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -66,8 +69,6 @@ const AdditionalRequirementsOrders = ({ eventId }) => {
     const [stats, setStats] = useState(null);
     const [isStatsExpanded, setIsStatsExpanded] = useState(false);
     const [refreshKey, setRefreshKey] = useState(0);
-    const [verifyingOrderId, setVerifyingOrderId] = useState(null);
-    const [verificationError, setVerificationError] = useState(null);
     const [arTax, setArTax] = useState(DEFAULT_AR_TAX);
     const [eventCurrency, setEventCurrency] = useState('INR');
 
@@ -235,24 +236,17 @@ const AdditionalRequirementsOrders = ({ eventId }) => {
     const [previewImage, setPreviewImage] = useState(null);
 
 
-    const handleVerifyOfflinePayment = async (orderId) => {
-        setVerifyingOrderId(orderId);
-        setVerificationError(null);
-        try {
-            const data = await eventService.verifyOfflinePayment(eventId, orderId, token);
-            if (data && data.order) {
-                setSelectedOrder(prev => prev && prev.id === orderId ? data.order : prev);
-            }
-            setRefreshKey(prev => prev + 1);
-        } catch (err) {
-            console.error('Failed to verify payment:', err);
-            const errMsg = err?.details || err?.error || 'Verification failed. Please check the payment or try again.';
-            setVerificationError(errMsg);
-            alert(errMsg);
-        } finally {
-            setVerifyingOrderId(null);
-        }
-    };
+    const handleOfflinePaymentVerified = useCallback((orderId) => {
+        setOrders(prev => prev.map(o => (o.id === orderId ? markOrderVerified(o) : o)));
+        setSelectedOrder(prev => (prev && prev.id === orderId ? markOrderVerified(prev) : prev));
+        setRefreshKey(prev => prev + 1);
+    }, []);
+    const verifyPayment = useVerifyOfflinePayment({
+        eventId,
+        token,
+        onVerified: handleOfflinePaymentVerified,
+        onUnauthorized: logout,
+    });
 
     // Load saved emails on mount
     useEffect(() => {
@@ -1025,30 +1019,14 @@ const AdditionalRequirementsOrders = ({ eventId }) => {
                                                 )}
                                             </div>
                                         )}
-                                        {o.payment_mode === 'offline' && (!o.is_verified || (o.payment?.offline && !o.payment.offline.is_verified)) && (
+                                        {isVerifyCandidate(o) && (
                                             <div className="mt-4 pt-3 border-t border-border/30">
-                                                {verificationError && (
-                                                    <div className="bg-red-50 dark:bg-red-950/20 text-red-700 dark:text-red-400 p-2.5 rounded-lg border border-red-200 dark:border-red-900/30 text-xs mb-3 flex items-start gap-2">
-                                                        <XCircle size={14} className="mt-0.5 flex-shrink-0" />
-                                                        <span>{verificationError}</span>
-                                                    </div>
-                                                )}
                                                 <button
-                                                    onClick={() => handleVerifyOfflinePayment(o.id)}
-                                                    disabled={verifyingOrderId === o.id}
-                                                    className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 bg-green-600 hover:bg-green-700 disabled:bg-green-600/50 text-white rounded-xl text-xs font-semibold shadow-sm transition-colors disabled:cursor-not-allowed"
+                                                    onClick={() => verifyPayment.open(o)}
+                                                    className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-semibold shadow-sm transition-colors"
                                                 >
-                                                    {verifyingOrderId === o.id ? (
-                                                        <>
-                                                            <Loader2 size={13} className="animate-spin" />
-                                                            <span>Verifying Payment...</span>
-                                                        </>
-                                                    ) : (
-                                                        <>
-                                                            <ShieldCheck size={14} />
-                                                            <span>Verify Offline Payment</span>
-                                                        </>
-                                                    )}
+                                                    <ShieldCheck size={14} />
+                                                    <span>Verify Offline Payment</span>
                                                 </button>
                                             </div>
                                         )}
@@ -1078,6 +1056,16 @@ const AdditionalRequirementsOrders = ({ eventId }) => {
                     </div>
                 );
             })()}
+
+            <VerifyOfflinePaymentModal
+                key={verifyPayment.order?.id || 'none'}
+                order={verifyPayment.order}
+                currency={eventCurrency}
+                submitting={verifyPayment.submitting}
+                error={verifyPayment.error}
+                onClose={verifyPayment.close}
+                onSubmit={verifyPayment.submit}
+            />
 
             {/* Image Lightbox */}
             {previewImage && (
@@ -1196,21 +1184,16 @@ const AdditionalRequirementsOrders = ({ eventId }) => {
                                                     <span className="flex items-center gap-1 text-xs text-amber-600">
                                                         <XCircle size={12} /> Unverified
                                                     </span>
-                                                    {order.payment_mode === 'offline' && (
+                                                    {isVerifyCandidate(order) && (
                                                         <button
                                                             onClick={(e) => {
                                                                 e.preventDefault();
                                                                 e.stopPropagation();
-                                                                handleVerifyOfflinePayment(order.id);
+                                                                verifyPayment.open(order);
                                                             }}
-                                                            disabled={verifyingOrderId === order.id}
-                                                            className="mt-1 flex items-center justify-center gap-1 px-2 py-0.5 bg-green-600 hover:bg-green-700 disabled:bg-green-600/50 text-white rounded text-[10px] font-semibold transition-colors shadow-sm cursor-pointer"
+                                                            className="mt-1 flex items-center justify-center gap-1 px-2 py-0.5 bg-green-600 hover:bg-green-700 text-white rounded text-[10px] font-semibold transition-colors shadow-sm cursor-pointer"
                                                         >
-                                                            {verifyingOrderId === order.id ? (
-                                                                <Loader2 size={10} className="animate-spin" />
-                                                            ) : (
-                                                                <ShieldCheck size={10} />
-                                                            )}
+                                                            <ShieldCheck size={10} />
                                                             Verify
                                                         </button>
                                                     )}

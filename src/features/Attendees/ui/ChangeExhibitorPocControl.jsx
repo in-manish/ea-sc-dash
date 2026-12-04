@@ -10,6 +10,8 @@ export default function ChangeExhibitorPocControl({ eventId, token, attendee, on
         useChangeExhibitorPoc({ eventId, token });
 
     const alreadyPoc = Boolean(attendee.is_poc);
+    // The POC logs in to the portal by email, so a badge without an email cannot become POC.
+    const hasEmail = Boolean((attendee.email || '').trim());
 
     const openConfirm = () => {
         clearMessages();
@@ -34,12 +36,14 @@ export default function ChangeExhibitorPocControl({ eventId, token, attendee, on
             <button
                 type="button"
                 className="btn btn-secondary flex items-center gap-2 disabled:opacity-50"
-                disabled={changing || alreadyPoc}
+                disabled={changing || alreadyPoc || !hasEmail}
                 onClick={openConfirm}
                 title={
                     alreadyPoc
                         ? 'Already the POC. Select another exhibitor attendee of this company to make them the POC'
-                        : 'Make the selected attendee the exhibitor POC for their company'
+                        : !hasEmail
+                          ? 'Add an email to this attendee first: the POC logs in to the portal by email'
+                          : 'Make the selected attendee the exhibitor POC for their company'
                 }
             >
                 {changing ? (
