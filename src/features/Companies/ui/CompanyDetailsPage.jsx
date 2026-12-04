@@ -9,6 +9,7 @@ import CompanyDetailsInfoGrid from './CompanyDetailsInfoGrid';
 import CompanyDetailsLowerSection from './CompanyDetailsLowerSection';
 import CompanyStallDetailsCard from './CompanyStallDetailsCard';
 import SetupProgressSection from './SetupProgressSection';
+import CompanyRemindersCard from './CompanyRemindersCard';
 import CompanyLockFeatureControls from './CompanyLockFeatureControls';
 
 /**
@@ -137,6 +138,12 @@ export default function CompanyDetailsPage() {
           onExpandedChange={setSetupExpanded}
         />
       </div>
+
+      {checklistVisible && (
+        <div className="mb-4">
+          <CompanyRemindersCard eventId={eventId} companyId={companyId} token={token} />
+        </div>
+      )}
 
       <CompanyDetailsInfoGrid company={company} eventId={eventId} />
 

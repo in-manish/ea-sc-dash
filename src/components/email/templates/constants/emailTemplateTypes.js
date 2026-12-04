@@ -82,6 +82,28 @@ export const EMAIL_TEMPLATE_TYPES = [
     placeholders: ['name', 'email', 'event_name', 'company_name', 'company_id'],
   },
   {
+    value: 'exhibitor_setup_checklist_reminder',
+    label: 'Exhibitor checklist reminder',
+    group: 'Exhibitor',
+    description:
+      'Automatic + manual. Sent to the company POC listing pending exhibitor setup steps (Exhibitors → Checklist Reminder). One per event; created with a default body when reminders are enabled.',
+    email_name: 'Exhibitor checklist reminder',
+    subject: 'Reminder: complete your exhibitor setup for {{event_name}}',
+    placeholders: [
+      'name',
+      'company_name',
+      'event_name',
+      'steps',
+      'overdue_steps',
+      'due_steps',
+      'step_title',
+      'step_titles',
+      'deadline',
+      'days_remaining',
+      'cta_url',
+    ],
+  },
+  {
     value: 'password_msg_for_exhibitor_poc',
     label: 'Exhibitor POC password',
     group: 'Exhibitor',

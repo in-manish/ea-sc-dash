@@ -522,20 +522,39 @@ tasks:
       - src/features/Companies/ui/ChecklistReminderTable.jsx
       - src/features/Companies/ui/ChecklistReminderCompanies.jsx
       - src/features/Companies/ui/ChecklistReminderSettingsForm.jsx
+      - src/features/Companies/ui/ChecklistReminderTemplateStatus.jsx
+      - src/features/Companies/ui/ChecklistStatusView.jsx
+      - src/features/Companies/ui/ChecklistStatusSummary.jsx
+      - src/features/Companies/ui/ChecklistStatusFilterBar.jsx
+      - src/features/Companies/ui/ChecklistStatusRemindBar.jsx
+      - src/features/Companies/ui/ChecklistStatusTable.jsx
+      - src/features/Companies/ui/ChecklistStatusRow.jsx
+      - src/features/Companies/ui/PendingStepChips.jsx
+      - src/features/Companies/ui/ReminderStatusChip.jsx
+      - src/features/Companies/ui/CompanyReminderHistoryDrawer.jsx
+      - src/features/Companies/ui/CompanyReminderHistoryList.jsx
+      - src/features/Companies/ui/CompanyRemindersCard.jsx
       - src/features/Companies/ui/RemindSendProgress.jsx
       - src/features/Companies/ui/ExhibitorRemindBar.jsx
       - src/features/Companies/hooks/useSetupChecklistRemind.js
       - src/features/Companies/hooks/useChecklistReminderList.js
       - src/features/Companies/hooks/useChecklistReminderSettings.js
+      - src/features/Companies/hooks/useChecklistStatusList.js
+      - src/features/Companies/hooks/useCompanyReminderHistory.js
       - src/features/Companies/api/checklistReminderApi.js
       - src/features/Companies/api/companyApi.js
       - src/features/Companies/domain/checklistReminderHelpers.js
+      - src/features/Companies/domain/checklistStatusFilters.js
+      - src/features/Companies/domain/checklistStatusRows.js
       - src/features/Companies/ui/CompaniesPage.jsx
       - src/features/Companies/ui/CompaniesPagePanels.jsx
       - src/pages/Companies.jsx
     routes:
       - /event/:id/companies?exh_view=checklist_reminder
     notes: >
+      Default cr_view = status (Exhibitor status: GET /events/:id/exhibitor/setup-checklist/companies/
+      with cs_* URL filters; history GET .../companies/:company_id/reminders/, also on company detail).
+      cr_view=list is the batch log, cr_view=settings the settings + template status.
       POST .../setup-checklist/remind/ (sync 200 or async 202);
       poll GET .../reminders/{log_id}/ while pending|in_progress;
       history GET .../reminders/ (batch + addl_data);
@@ -759,7 +778,7 @@ tasks:
     notes: >
       Catalog of every company report (summary, row unit, delivery, made-up sample rows).
       Add a report = one entry in companyReportCatalog.js + companyReportSamples.js + a case in
-      CompanyReportRunner. company/export and invitee-report are only wired here.
+      CompanyReportRunner. company/export, contractor-report and invitee-report are only wired here.
   exhibitor_csv_report:
     files:
       - src/features/Companies/api/exhibitorReportApi.js

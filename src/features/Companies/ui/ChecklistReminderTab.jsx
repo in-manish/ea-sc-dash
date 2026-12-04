@@ -1,9 +1,16 @@
 import { useMemo, useState } from 'react';
-import { Bell, Settings } from 'lucide-react';
+import { Bell, ListChecks, Settings } from 'lucide-react';
 import { useChecklistReminderList } from '../hooks/useChecklistReminderList';
 import ChecklistReminderFilters from './ChecklistReminderFilters';
 import ChecklistReminderTable from './ChecklistReminderTable';
 import ChecklistReminderSettingsForm from './ChecklistReminderSettingsForm';
+import ChecklistStatusView from './ChecklistStatusView';
+
+const VIEWS = [
+  { key: 'status', label: 'Exhibitor status', icon: <ListChecks size={16} /> },
+  { key: 'list', label: 'Reminder log', icon: <Bell size={16} /> },
+  { key: 'settings', label: 'Setup reminder', icon: <Settings size={16} /> },
+];
 
 const EMPTY_FILTERS = {
   step_id: '',
@@ -16,9 +23,8 @@ const EMPTY_FILTERS = {
 };
 
 /**
- * Exhibitors sub-view: reminder log (default) + reminder settings.
- * Bulk remind lives on the Exhibitors list (no step_id there).
- * exh_view=checklist_reminder&cr_view=list|settings
+ * Exhibitors sub-view: exhibitor status (default), reminder log, reminder settings.
+ * exh_view=checklist_reminder&cr_view=status|list|settings (status = no param).
  */
 export default function ChecklistReminderTab({ eventId, token, view, onViewChange }) {
   const [draft, setDraft] = useState(EMPTY_FILTERS);
@@ -61,30 +67,21 @@ export default function ChecklistReminderTab({ eventId, token, view, onViewChang
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-1 p-1 bg-bg-secondary border border-border rounded-lg inline-flex">
-          <button
-            type="button"
-            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all flex items-center gap-2 ${
-              view === 'list'
-                ? 'bg-white text-accent shadow-sm'
-                : 'text-text-secondary hover:text-text-primary'
-            }`}
-            onClick={() => onViewChange('list')}
-          >
-            <Bell size={16} />
-            Reminder log
-          </button>
-          <button
-            type="button"
-            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all flex items-center gap-2 ${
-              view === 'settings'
-                ? 'bg-white text-accent shadow-sm'
-                : 'text-text-secondary hover:text-text-primary'
-            }`}
-            onClick={() => onViewChange('settings')}
-          >
-            <Settings size={16} />
-            Setup reminder
-          </button>
+          {VIEWS.map(({ key, label, icon }) => (
+            <button
+              key={key}
+              type="button"
+              className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all flex items-center gap-2 ${
+                view === key
+                  ? 'bg-white text-accent shadow-sm'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+              onClick={() => onViewChange(key)}
+            >
+              {icon}
+              {label}
+            </button>
+          ))}
         </div>
         {view === 'list' && (
           <p className="text-sm text-text-secondary m-0">
@@ -93,7 +90,9 @@ export default function ChecklistReminderTab({ eventId, token, view, onViewChang
         )}
       </div>
 
-      {view === 'settings' ? (
+      {view === 'status' ? (
+        <ChecklistStatusView eventId={eventId} token={token} />
+      ) : view === 'settings' ? (
         <ChecklistReminderSettingsForm
           eventId={eventId}
           token={token}

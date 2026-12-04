@@ -21,7 +21,7 @@ Organizer company create/edit/detail helpers for the EA dashboard.
 | `domain/exhibitorEngagement.js` | Normalize steps + by_type + logged-in POC counts; exhibitor_count; 401/403/404/500 copy |
 | `domain/exhibitorEngagementQuery.js` | `refresh`, `format=csv`, `send_to_emails`, `completed=yes|no` (omit = all), `include_matchmaking_questions`, `include_login_info` |
 | `hooks/useExhibitorEngagementReport.js` | Download blob or email JSON; 401 logs out |
-| `api/checklistReminderApi.js` | Reminder settings GET/PATCH + reminder log list + progress poll |
+| `api/checklistReminderApi.js` | Reminder settings GET/PATCH + reminder log list + progress poll + exhibitor status list + per-company reminder history |
 | `domain/exhibitorReportDownload.js` | Filename (`Event-{id}-ExhibitorReport.csv`) + blob save |
 | `domain/exhibitorReportQuery.js` | `company_ids` + `send_to_emails` query (omit empty) |
 | `domain/parseExhibitorReportError.js` | 400 payload; 401/403/404/500 copy |
@@ -43,6 +43,8 @@ Organizer company create/edit/detail helpers for the EA dashboard.
 | `src/components/companies/CompanyReportMetricRow.jsx` | Metric row copy (`396 coupons`, progress caption) |
 | `ui/ExhibitorReportModal.jsx` | Modal shell: Email Report / Download CSV tabs |
 | `ui/ExhibitorReportModalPanes.jsx` | Email, Download, SelectedBadge, Feedback panes |
+| `domain/checklistStatusFilters.js` | Exhibitor status filters ↔ URL (`cs_*`, `cs_page`), API query, summary chips |
+| `domain/checklistStatusRows.js` | Parse status rows / summary / history; reason text; pending-step chip label + tone |
 | `domain/checklistReminderHelpers.js` | Defaults, offsets, sent_status labels, progress %, `steps[]` / `step_ids`; sent_at via `formatDateTime` |
 | `domain/buildCompanyFormData.js` | Create → multipart |
 | `domain/buildCompanyPatchFormData.js` | Edit → changed fields only (+ `company_name`) |
@@ -70,7 +72,9 @@ Organizer company create/edit/detail helpers for the EA dashboard.
 | `ui/CompanyUploadHistoryPanel.jsx` | Uploads page Companies tab — same table as attendee history |
 | `hooks/useSetupChecklistRemind.js` | POST remind + poll progress until completed/failed |
 | `hooks/useChecklistReminderList.js` | Paginated reminder log |
-| `hooks/useChecklistReminderSettings.js` | Load/save reminder settings |
+| `hooks/useChecklistReminderSettings.js` | Load/save reminder settings (+ read-only `reminder_template`) |
+| `hooks/useChecklistStatusList.js` | Exhibitor status page (keeps last page while reloading; 401 → logout, 403 → denied) |
+| `hooks/useCompanyReminderHistory.js` | One company's reminder history |
 | `ui/CompaniesPage.jsx` | Exhibitors / product matchmaking / AR / engagement tabs |
 | `ui/CompaniesPagePanels.jsx` | Tab body: list, upload status, reminder, AR, matchmaking, engagement |
 | `ui/CompaniesPageHeader.jsx` | Title; Add company (primary); Upload CSV + Reports (secondary) |
@@ -103,7 +107,17 @@ Organizer company create/edit/detail helpers for the EA dashboard.
 | `ui/SetupProgressSection.jsx` | Setup Progress card (Overview API only) |
 | `ui/SetupProgressStep.jsx` | Checklist step row + Open / Remind |
 | `ui/SetupProgressSkeleton.jsx` | Setup Progress loading skeleton |
-| `ui/ChecklistReminderTab.jsx` | Reminder log + settings (no bulk send) |
+| `ui/ChecklistReminderTab.jsx` | Exhibitor status (default) + reminder log + settings |
+| `ui/ChecklistStatusView.jsx` | Exhibitor status: summary chips, filters, remind selected, table, history drawer |
+| `ui/ChecklistStatusSummary.jsx` | Totals + clickable filter chips |
+| `ui/ChecklistStatusFilterBar.jsx` | Search + dropdown filters + sort |
+| `ui/ChecklistStatusRemindBar.jsx` | Remind selected companies (type-"send" confirm for >1) |
+| `ui/ChecklistStatusTable.jsx` / `ui/ChecklistStatusRow.jsx` | Company / POC / progress / pending steps / reminders / last status |
+| `ui/PendingStepChips.jsx` | Pending steps as chips (overdue red, due soon amber) |
+| `ui/ReminderStatusChip.jsx` | sent / failed / skipped / pending chip |
+| `ui/CompanyReminderHistoryDrawer.jsx` / `ui/CompanyReminderHistoryList.jsx` | Per-company reminder history |
+| `ui/CompanyRemindersCard.jsx` | Company detail: collapsible reminder history |
+| `ui/ChecklistReminderTemplateStatus.jsx` | Settings: reminder template status + create/edit link; empty portal URL warning |
 | `ui/ExhibitorsListPanel.jsx` | Find toolbar + Actions + table (selection lifted to CompaniesPage) |
 | `domain/exhibitorPasswordResetPayload.js` | Single POC reset body (`badge_id` / `company_id` only) |
 | `hooks/useExhibitorPasswordReset.js` | POST exhibitor POC password reset |
@@ -150,7 +164,10 @@ Organizer company create/edit/detail helpers for the EA dashboard.
 
 ## Checklist Reminder (Exhibitors sub-view)
 
-- Route: `/event/:id/companies?exh_view=checklist_reminder` (`cr_view=list|settings`)
+- Route: `/event/:id/companies?exh_view=checklist_reminder` (`cr_view` absent = Exhibitor status, `list` = log, `settings`)
+- Exhibitor status: `GET /events/:id/exhibitor/setup-checklist/companies/` (filters `checklist, overdue, reminded, last_status, has_poc, role, search, sort_by, sort_order`, paginated, `summary` over the whole event). URL keys `cs_*` + `cs_page`; cleared when leaving the view
+- History: `GET /events/:id/exhibitor/setup-checklist/companies/:company_id/reminders/` (drawer on status rows + card on company detail)
+- Reminders go to the company POC only; external-link steps never count; an event needs its own active `exhibitor_setup_checklist_reminder` template or nothing is sent
 - Send: `POST .../setup-checklist/remind/` → if `async` + `log_id`, poll `GET .../reminders/{log_id}/` every ~2.5s until `completed`/`failed`
 - Log: `GET /events/:id/exhibitor/setup-checklist/reminders/` (batch rows + `addl_data`)
 - Settings: `GET|PATCH /events/:id/exhibitor-setup-checklist/` (no steps)
@@ -224,9 +241,11 @@ Organizer company create/edit/detail helpers for the EA dashboard.
   "use it when", row unit, scope, delivery chips and **made-up sample rows** (`domain/companyReportSamples.js`, never event data).
 - URL: `report_id=<id>` selects a report, `run=1` opens its dialog (both survive refresh; cleared when leaving the tab).
 - Catalog (`domain/companyReportCatalog.js`): `company_metrics` (on screen), `exhibitor_csv`, `company_export`,
-  `engagement_csv`, `invitee_report`, `ar_orders`. `CompanyReportRunner` opens the existing modal for the first, second and
+  `engagement_csv`, `invitee_report`, `contractor_report`, `ar_orders`. `CompanyReportRunner` opens the existing modal for the first, second and
   fourth; `CompanyQuickReportModal` handles the rest.
 - `GET /events/:id/company/export/` — CSV of every company (parents + co-exhibitors); filename from Content-Disposition.
+- `GET /events/:id/contractor-report/` — CSV, one row per parent exhibitor with a contractor (company id / name / OBF,
+  contractor details, `Contractor Bands`); `?send_to_emails=` emails it (JSON message). Download + email in `CompanyQuickReportModal`.
 - `GET /events/:id/invitee-report/?list_columns=true` → `{ columns: [{ key, label, group, description }], default_columns }`
   (no email). `useInviteeReportColumns` (in `hooks/useCompanyReportAction.js`) loads it; every column starts ticked and the
   browser remembers the **unticked** keys per event (`localStorage` `invitee_report_unticked:<eventId>`), so new invite

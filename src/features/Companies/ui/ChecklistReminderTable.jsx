@@ -7,6 +7,7 @@ import {
   formatSentStatus,
   reminderProgressPct,
 } from '../domain/checklistReminderHelpers';
+import { formatReminderReasons } from '../domain/checklistStatusRows';
 import ChecklistReminderCompanies, {
   logCompanies,
 } from './ChecklistReminderCompanies';
@@ -82,6 +83,9 @@ export default function ChecklistReminderTable({ eventId, results, loading, erro
                       offsetDays={row.offset_days}
                       reminderDate={row.reminder_date}
                     />
+                    <p className="m-0 mt-1 text-[11px] text-text-tertiary max-w-[200px]">
+                      {formatReminderReasons(row.addl_data?.reasons, row.trigger)}
+                    </p>
                   </td>
                   <td className="px-4 py-3 capitalize text-text-primary max-w-[220px]">
                     <span className="line-clamp-2" title={formatBatchSteps(row)}>
