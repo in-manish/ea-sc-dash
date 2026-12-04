@@ -56,6 +56,16 @@ export const COMPANY_REPORT_SAMPLES = {
       ['10203', 'Coral Stays', 'true', 'true', '09:40-15/10/2026', '1', '5', '0', '5', '10122'],
     ],
   },
+  contractor_report: {
+    columns: [
+      'Company ID', 'Company Name', 'OBF Number', 'Stall Number', 'Space Type', 'Contractor Organization',
+      'Contact Person', 'Email', 'Mobile', 'Contractor Bands', 'Date', 'Acknowledgment',
+    ],
+    rows: [
+      ['10122', 'Bluewave Holidays', 'WT101', 'C-12', 'Bare space', 'Apex Stalls', 'Ravi K.', 'ravi@apex.example', '+91 9000000001', '12', '2026-10-10', 'Yes'],
+      ['10187', 'Sunpath Tours', 'WT207', 'B-04', 'Built Up', 'Shell Stands', 'Asha M.', 'asha@shell.example', '+91 9000000002', '5', '', 'No'],
+    ],
+  },
   ar_orders: {
     columns: [
       'Order ID', 'Company Name', 'OBF Number', 'Order Date', 'Product Name', 'Quantity',

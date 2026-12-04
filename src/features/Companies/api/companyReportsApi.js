@@ -74,8 +74,34 @@ export function emailOrdersReport(eventId, token, { emails, statuses }) {
   );
 }
 
+/**
+ * GET /events/:id/contractor-report/ — CSV, one row per parent exhibitor with a contractor:
+ * company id / name / OBF, contractor details and contractor bands issued.
+ */
+export async function downloadContractorReport(eventId, token) {
+  const response = await fetch(`${getApiUrl()}/events/${eventId}/contractor-report/`, {
+    method: 'GET',
+    headers: { Accept: 'text/csv', Authorization: `Token ${token}` },
+  });
+  await throwIfFailed(response);
+  const blob = await response.blob();
+  const filename = filenameFromContentDisposition(
+    response.headers.get('Content-Disposition'),
+    `Event-${eventId}-ContractorReport.csv`,
+  );
+  return { blob, filename };
+}
+
+/** GET /events/:id/contractor-report/?send_to_emails=a,b — CSV emailed in the background (JSON message). */
+export function emailContractorReport(eventId, token, { emails }) {
+  const params = new URLSearchParams({ send_to_emails: joinSendToEmails(emails) });
+  return getJson(`${getApiUrl()}/events/${eventId}/contractor-report/?${params}`, token);
+}
+
 export const companyReportsApi = {
   downloadCompanyExport,
+  downloadContractorReport,
+  emailContractorReport,
   getInviteeReportColumns,
   emailInviteeReport,
   emailOrdersReport,

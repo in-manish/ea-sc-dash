@@ -80,6 +80,18 @@ const REPORTS = [
     endpoint: 'GET /events/:id/invitee-report/',
   },
   {
+    id: 'contractor_report',
+    category: 'orders',
+    title: 'Stall Contractors & Bands Issued (Parent Exhibitors)',
+    summary: 'Each parent exhibitor\'s stall contractor: company ID, name and OBF, contractor organisation, contact, email, mobile and the number of contractor bands issued.',
+    useWhen: 'The venue or security team needs the contractor list and band count before build-up.',
+    rowUnit: 'One row per parent exhibitor that has a contractor',
+    scope: 'All parent exhibitors with a contractor (Bare space badge or Built Up details)',
+    delivery: [DELIVERY.DOWNLOAD, DELIVERY.EMAIL],
+    note: 'The email also shows the total bands issued. Co-exhibitors have no contractor of their own, so they are not listed.',
+    endpoint: 'GET /events/:id/contractor-report/',
+  },
+  {
     id: 'ar_orders',
     category: 'orders',
     title: 'Stall Requirement Orders & Payments',

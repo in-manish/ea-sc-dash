@@ -10,7 +10,8 @@ import OrderStatusPicker, { InviteeColumnPicker } from './OrderStatusPicker';
 
 /**
  * Run dialog for the reports wired in the Companies → Reports tab:
- * company_export (download), invitee_report (email), ar_orders (email + status filter).
+ * company_export (download), contractor_report (download + email), invitee_report (email),
+ * ar_orders (email + status filter).
  */
 export default function CompanyQuickReportModal({ report, eventId, token, onClose }) {
   const { logout } = useAuth();
@@ -31,19 +32,25 @@ export default function CompanyQuickReportModal({ report, eventId, token, onClos
   const isExport = report.id === 'company_export';
   const isOrders = report.id === 'ar_orders';
   const isInvitee = report.id === 'invitee_report';
+  const isContractor = report.id === 'contractor_report';
+  const canDownload = isExport || isContractor;
   const picker = useInviteeReportColumns({ eventId, token, enabled: isInvitee, onUnauthorized: logout });
   const noColumns = isInvitee && picker.supported && (picker.loading || picker.selected.length === 0);
 
   const handleDownload = () =>
-    action.download(() => companyReportsApi.downloadCompanyExport(eventId, token));
+    action.download(() => (isContractor
+      ? companyReportsApi.downloadContractorReport(eventId, token)
+      : companyReportsApi.downloadCompanyExport(eventId, token)));
 
-  const handleSend = () =>
-    action.email(() => (isOrders
-      ? companyReportsApi.emailOrdersReport(eventId, token, { emails, statuses })
-      : companyReportsApi.emailInviteeReport(eventId, token, {
-        emails,
-        columns: picker.supported ? picker.selected : undefined,
-      })));
+  const sendRequest = () => {
+    if (isOrders) return companyReportsApi.emailOrdersReport(eventId, token, { emails, statuses });
+    if (isContractor) return companyReportsApi.emailContractorReport(eventId, token, { emails });
+    return companyReportsApi.emailInviteeReport(eventId, token, {
+      emails,
+      columns: picker.supported ? picker.selected : undefined,
+    });
+  };
+  const handleSend = () => action.email(sendRequest);
 
   return (
     <div
@@ -82,7 +89,7 @@ export default function CompanyQuickReportModal({ report, eventId, token, onClos
 
           {isInvitee && <InviteeColumnPicker picker={picker} disabled={action.busy} />}
 
-          {isExport ? (
+          {canDownload && (
             <button
               type="button"
               className="btn btn-primary btn-sm inline-flex items-center gap-1.5 disabled:opacity-50"
@@ -92,7 +99,9 @@ export default function CompanyQuickReportModal({ report, eventId, token, onClos
               {action.downloading ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
               Download CSV
             </button>
-          ) : (
+          )}
+
+          {!isExport && (
             <EmailPane
               emails={emails}
               setEmails={setEmails}
