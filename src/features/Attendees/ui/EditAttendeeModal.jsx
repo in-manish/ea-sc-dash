@@ -16,6 +16,7 @@ const EditAttendeeModal = ({
   const {
     form,
     setField,
+    contactChoiceNeeded,
     loading,
     saving,
     error,
@@ -86,6 +87,7 @@ const EditAttendeeModal = ({
               <EditAttendeeFormFields
                 form={form}
                 setField={setField}
+                showContactChoice={contactChoiceNeeded}
                 fieldErrors={fieldErrors || {}}
                 attendeeTypes={attendeeTypes}
                 typesLoading={attendeeTypesLoading}

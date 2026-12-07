@@ -31,6 +31,7 @@ Event attendee list, filters, WhatsApp send, attendee-type email drafts, e-badge
 - `AttendeeUploadModal.jsx` — pick CSV, dry-run validate (per-row errors/warnings, no attendees created), then upload for real; results rendered via shared `components/common/CsvUploadResultPanel.jsx`
 - `UploadsTabs.jsx` / `AttendeeUploadHistoryPanel.jsx` — event Uploads page Attendees tab
 - `EditAttendeeModal.jsx` — GET then full-body PATCH edit form
+- `ContactChangeChoice.jsx` — on a SnapCard-linked attendee whose email/phone changed: same person (`contact_change: correct`) vs different person (`relink`)
 - `AttendeeDetailModal.jsx` — exhibitor portal password reset enabled when `is_poc`; field values go through `formatDetailValue` so objects never render as React children
 - `WhatsAppTemplatePreviewPane.jsx` — raw/preview pane (split from picker)
 

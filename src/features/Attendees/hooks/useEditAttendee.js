@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { attendeeApi } from '../api/attendeeApi';
 import {
   attendeeToForm,
+  isLinkedContactChanged,
   buildAttendeePatchPayload,
   validateEditAttendeeForm,
   normalizeAttendeeForUi,
@@ -57,7 +58,7 @@ export default function useEditAttendee({ eventId, uuid, token, onSaved }) {
 
   const submit = useCallback(async () => {
     if (!form || !baseline) return null;
-    const localError = validateEditAttendeeForm(form);
+    const localError = validateEditAttendeeForm(form, baseline);
     if (localError) {
       setError(localError);
       return null;
@@ -87,6 +88,7 @@ export default function useEditAttendee({ eventId, uuid, token, onSaved }) {
   return {
     form,
     setField,
+    contactChoiceNeeded: isLinkedContactChanged(form, baseline),
     loading,
     saving,
     error,

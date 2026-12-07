@@ -280,6 +280,7 @@ tasks:
       - src/features/Attendees/hooks/useAttendeeList.js
       - src/features/Attendees/ui/EditAttendeeModal.jsx
       - src/features/Attendees/ui/EditAttendeeFormFields.jsx
+      - src/features/Attendees/ui/ContactChangeChoice.jsx
       - src/features/Attendees/ui/EditAttendeeRegFields.jsx
       - src/features/Attendees/ui/AttendeeDetailModal.jsx
       - src/features/Attendees/ui/AttendeesModals.jsx
@@ -292,6 +293,9 @@ tasks:
       Detail modal formats every field with formatDetailValue so objects
       (schema, attendee_type) render as text.
       Scan permissions are an id list on the attendee. [] clears them on update.
+      SnapCard-linked attendee with edited email/phone: ContactChangeChoice asks
+      same person (contact_change=correct, fixes SnapCard) or different person
+      (contact_change=relink); save is blocked until one is chosen.
   attendee_csv_upload:
     files:
       - src/features/Attendees/api/attendeeUploadApi.js

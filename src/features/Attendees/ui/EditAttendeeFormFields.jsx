@@ -1,4 +1,5 @@
 import EditAttendeeRegFields from './EditAttendeeRegFields';
+import ContactChangeChoice from './ContactChangeChoice';
 import PermissionIdPicker from '../../ScanLocations/ui/PermissionIdPicker';
 
 const inputClass = (hasError) =>
@@ -14,6 +15,7 @@ const FieldError = ({ message }) =>
 const EditAttendeeFormFields = ({
   form,
   setField,
+  showContactChoice = false,
   fieldErrors = {},
   attendeeTypes = [],
   typesLoading = false,
@@ -84,6 +86,13 @@ const EditAttendeeFormFields = ({
           <FieldError message={fieldErrors.designation} />
         </div>
       </div>
+      {showContactChoice && (
+        <ContactChangeChoice
+          value={form.contact_change}
+          onChange={(value) => setField('contact_change', value)}
+          error={fieldErrors.contact_change}
+        />
+      )}
     </section>
 
     <section className="space-y-4">

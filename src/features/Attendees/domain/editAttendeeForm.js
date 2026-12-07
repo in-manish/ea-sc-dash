@@ -16,6 +16,9 @@ export function normalizeAttendeeForUi(api) {
   };
 }
 
+/** Linked badge, changed email / phone: 'correct' = same person (fix in SnapCard), 'relink' = different person. */
+export const CONTACT_CHANGE = { CORRECT: 'correct', RELINK: 'relink' };
+
 function blankPhone(value) {
   const raw = value == null ? '' : String(value).trim();
   if (!raw || raw === '0') return null;
@@ -41,15 +44,29 @@ export function attendeeToForm(api) {
     exhibitor_id: api.exhibitor_id != null ? String(api.exhibitor_id) : '',
     is_meeting_enabled: api.is_meeting_enabled !== false,
     permissions: permissionIdList(api.permissions),
+    contact_change: '',
   };
+}
+
+/** True when the attendee is linked to SnapCard and the email or phone was edited. */
+export function isLinkedContactChanged(form, baseline) {
+  if (!form || !baseline?.is_sc_linked) return false;
+  const email = String(form.email || '').trim().toLowerCase();
+  const baseEmail = String(baseline.email || '').trim().toLowerCase();
+  const phone = blankPhone(form.phone_number);
+  const basePhone = blankPhone(baseline.phone_number);
+  return (Boolean(email) && email !== baseEmail) || (Boolean(phone) && phone !== basePhone);
 }
 
 export function isExhibitorType(typeName) {
   return String(typeName || '').trim().toLowerCase() === 'exhibitor';
 }
 
-export function validateEditAttendeeForm(form) {
+export function validateEditAttendeeForm(form, baseline) {
   if (!String(form.name || '').trim()) return 'Name is required.';
+  if (isLinkedContactChanged(form, baseline) && !form.contact_change) {
+    return 'Email / phone changed: choose "Same person" or "Different person".';
+  }
   if (!String(form.attendee_type || '').trim()) return 'Attendee type is required.';
   if (isExhibitorType(form.attendee_type) && !nullIfEmpty(form.exhibitor_id)) {
     return 'Exhibitor ID is required for Exhibitors.';
@@ -93,5 +110,6 @@ export function buildAttendeePatchPayload(form, baseline) {
     created_at: baseline.created_at,
     modified_at: baseline.modified_at,
     permissions: permissionIdList(form.permissions),
+    ...(isLinkedContactChanged(form, baseline) ? { contact_change: form.contact_change } : {}),
   };
 }
