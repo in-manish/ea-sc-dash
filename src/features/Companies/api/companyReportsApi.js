@@ -29,9 +29,12 @@ async function getJson(url, token) {
  * Server filename is "{event name}-{event id}.csv".
  */
 export async function downloadCompanyExport(eventId, token) {
+  // EA's CompanyExportView has no CSV renderer, so a bare `Accept: text/csv` gets a 406
+  // ("Could not satisfy the request Accept header"). Also accepting JSON lets negotiation pass;
+  // the view still returns the CSV HttpResponse, and errors come back as JSON.
   const response = await fetch(`${getApiUrl()}/events/${eventId}/company/export/`, {
     method: 'GET',
-    headers: { Accept: 'text/csv', Authorization: `Token ${token}` },
+    headers: { Accept: 'text/csv, application/json', Authorization: `Token ${token}` },
   });
   await throwIfFailed(response);
   const blob = await response.blob();
