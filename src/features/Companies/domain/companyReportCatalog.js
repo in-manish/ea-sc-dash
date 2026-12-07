@@ -47,7 +47,7 @@ const REPORTS = [
     id: 'company_export',
     category: 'directory',
     title: 'Full Company Directory (All Companies)',
-    summary: 'Full company directory: website, stall, category, products, parent exhibitor, space type, fascia, stall requirements ordered and invite counts.',
+    summary: 'Full company directory: OBF number, website, stall, category, products, parent exhibitor, space type, fascia, stall requirements ordered and invite counts.',
     useWhen: 'You need every company record (parents and co-exhibitors) for the catalogue, signage or a data check.',
     rowUnit: 'One row per company (parents and co-exhibitors)',
     scope: 'All companies in the event',
