@@ -81,6 +81,30 @@ export const checklistReminderApi = {
   },
 
   /**
+   * GET /events/:eventId/exhibitor/setup-checklist/companies/?<query>
+   * One row per exhibitor: POC, checklist done/total + pending steps, reminder counts.
+   * Response also has `summary` (counts before filters).
+   */
+  async listCompanyStatus(eventId, token, query) {
+    const response = await fetch(
+      `${getApiUrl()}/events/${eventId}/exhibitor/setup-checklist/companies/?${query}`,
+      { method: 'GET', headers: authHeaders(token) }
+    );
+    if (!response.ok) await throwParsed(response);
+    return response.json();
+  },
+
+  /** GET /events/:eventId/exhibitor/setup-checklist/companies/:companyId/reminders/ */
+  async getCompanyReminders(eventId, companyId, token) {
+    const response = await fetch(
+      `${getApiUrl()}/events/${eventId}/exhibitor/setup-checklist/companies/${companyId}/reminders/`,
+      { method: 'GET', headers: authHeaders(token) }
+    );
+    if (!response.ok) await throwParsed(response);
+    return response.json();
+  },
+
+  /**
    * GET /events/:eventId/exhibitor/setup-checklist/reminders/:logId/
    * Poll while sent_status is pending | in_progress. ?detail=true for addl_data.
    */

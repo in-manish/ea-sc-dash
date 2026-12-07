@@ -26,12 +26,13 @@ export const COMPANY_REPORT_SAMPLES = {
   },
   company_export: {
     columns: [
-      'Company Name', 'Website', 'Stall Number', 'Category', 'Product', 'Parent Exhibitor',
+      'Company Name', 'OBF Number', 'Website', 'Stall Number', 'Category', 'Product', 'Parent Exhibitor',
       'Space Type', 'Fascia Detail', 'Additional Requirements', 'Invitees Count',
+      'Trade Visitor Invitees', 'Hosted Buyer Invitees',
     ],
     rows: [
-      ['Bluewave Holidays', 'bluewave.example', 'C-12', 'Tour Operator', 'Cruise, MICE', '', 'Shell', 'BLUEWAVE HOLIDAYS', '(Chair-4), (Table-1)', '40'],
-      ['Coral Stays', 'coralstays.example', 'C-12', 'Accommodation', 'Hotels / Resorts', 'Bluewave Holidays', '', '', '', '5'],
+      ['Bluewave Holidays', 'WT101', 'bluewave.example', 'C-12', 'Tour Operator', 'Cruise, MICE', '', 'Built Up', 'BLUEWAVE HOLIDAYS', 'Chair x4; Table x1', '40', '30', '10'],
+      ['Coral Stays', 'WT101-A', 'coralstays.example', 'C-12', 'Accommodation', 'Hotels / Resorts', 'Bluewave Holidays', '', '', '', '5', '5', '0'],
     ],
   },
   engagement_csv: {
@@ -54,6 +55,16 @@ export const COMPANY_REPORT_SAMPLES = {
       ['10122', 'Bluewave Holidays', 'true', 'true', '14:05-12/10/2026', '6', '40', '12', '52', ''],
       ['10187', 'Sunpath Tours', 'true', 'false', '', '3', '0', '0', '0', ''],
       ['10203', 'Coral Stays', 'true', 'true', '09:40-15/10/2026', '1', '5', '0', '5', '10122'],
+    ],
+  },
+  contractor_report: {
+    columns: [
+      'Company ID', 'Company Name', 'OBF Number', 'Stall Number', 'Space Type', 'Contractor Organization',
+      'Contact Person', 'Email', 'Mobile', 'Contractor Bands', 'Date', 'Acknowledgment',
+    ],
+    rows: [
+      ['10122', 'Bluewave Holidays', 'WT101', 'C-12', 'Bare space', 'Apex Stalls', 'Ravi K.', 'ravi@apex.example', '+91 9000000001', '12', '2026-10-10', 'Yes'],
+      ['10187', 'Sunpath Tours', 'WT207', 'B-04', 'Built Up', 'Shell Stands', 'Asha M.', 'asha@shell.example', '+91 9000000002', '5', '', 'No'],
     ],
   },
   ar_orders: {

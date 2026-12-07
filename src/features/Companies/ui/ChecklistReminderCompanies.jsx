@@ -82,8 +82,15 @@ function StepsList({ steps }) {
                 title
               )}
             </span>
-            {s.deadline && (
-              <span className="text-[10px] text-text-tertiary">Due {s.deadline}</span>
+            {s.is_overdue ? (
+              <span className="text-[10px] font-medium text-red-700">
+                Overdue{s.days_overdue ? ` by ${s.days_overdue}d` : ''}
+                {s.deadline && ` · was due ${s.deadline}`}
+              </span>
+            ) : (
+              s.deadline && (
+                <span className="text-[10px] text-text-tertiary">Due {s.deadline}</span>
+              )
             )}
           </li>
         );

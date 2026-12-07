@@ -77,8 +77,10 @@ React organizer dashboard for event operations (attendees, companies, agenda, et
 | Edit EA company | `src/features/Companies/ui/EditCompanyPage.jsx` + `domain/buildCompanyPatchFormData.js` (`sponsor_rank`; list rows with a positive rank are yellow) |
 | Company Detail + Setup Progress | `src/features/Companies/ui/CompanyDetailsPage.jsx` + `SetupProgressSection.jsx` |
 | Exhibitor overview / checklist | `api/companyApi.js` (`getExhibitorOverview`) + `hooks/useExhibitorOverview.js` |
-| Company Reports tab (all company reports + samples) | `src/features/Companies/ui/CompanyReportsTab.jsx` + `domain/companyReportCatalog.js` (+ `companyReportSamples.js`) + `api/companyReportsApi.js` (company export, invitee, AR orders) |
+| Company Reports tab (all company reports + samples) | `src/features/Companies/ui/CompanyReportsTab.jsx` + `domain/companyReportCatalog.js` (+ `companyReportSamples.js`) + `api/companyReportsApi.js` (company export, contractor report, invitee, AR orders) |
 | Checklist Reminder tab | `src/features/Companies/ui/ChecklistReminderTab.jsx` + `api/checklistReminderApi.js` |
+| Exhibitor checklist status (who completed / who was reminded) | `src/features/Companies/ui/ChecklistStatusView.jsx` + `hooks/useChecklistStatusList.js` + `domain/checklistStatusFilters.js` |
+| Company reminder history (drawer + company detail card) | `ui/CompanyReminderHistoryDrawer.jsx`, `ui/CompanyRemindersCard.jsx`, `hooks/useCompanyReminderHistory.js` |
 | Checklist remind + progress poll | `hooks/useSetupChecklistRemind.js` + `ui/RemindSendProgress.jsx` |
 | Reset exhibitor POC password | `src/features/Companies/ui/ExhibitorPasswordResetControl.jsx` + attendee bar: `ui/AttendeeSelectionBar.jsx` (single POC) |
 | Change exhibitor POC to another attendee | `src/features/Attendees/ui/ChangeExhibitorPocControl.jsx` + `hooks/useChangeExhibitorPoc.js` + attendee bar `ui/AttendeeSelectionBar.jsx` (single selected exhibitor; disabled when already POC) + `domain/exhibitorPoc.js` + `Companies/api/companyApi.js` (`changeExhibitorPoc`, POST `/events/:id/exhibitor/poc/`); distinct from password reset, which only resends mail |

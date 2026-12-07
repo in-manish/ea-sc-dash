@@ -4,6 +4,7 @@ import { useAuth } from '../../../contexts/AuthContext';
 import CompanyUploadModal from '../../../components/companies/CompanyUploadModal';
 import useExhibitorList from '../hooks/useExhibitorList';
 import { useExhibitorListSelection } from '../hooks/useExhibitorListSelection';
+import { clearStatusParams } from '../domain/checklistStatusFilters';
 import CompaniesPageHeader from './CompaniesPageHeader';
 import CompaniesPageTabs from './CompaniesPageTabs';
 import CompaniesPagePanels from './CompaniesPagePanels';
@@ -15,7 +16,7 @@ export default function CompaniesPage() {
   const activeTab = searchParams.get('tab') || 'exhibitors';
   const arView = searchParams.get('ar_view') || 'orders';
   const exhView = searchParams.get('exh_view') || 'list';
-  const crView = searchParams.get('cr_view') || 'list';
+  const crView = searchParams.get('cr_view') || 'status';
   const list = useExhibitorList({
     selectedEvent,
     token,
@@ -38,7 +39,10 @@ export default function CompaniesPage() {
     setParam((params) => {
       if (viewName === 'list') params.delete('exh_view');
       else params.set('exh_view', viewName);
-      if (viewName !== 'checklist_reminder') params.delete('cr_view');
+      if (viewName !== 'checklist_reminder') {
+        params.delete('cr_view');
+        clearStatusParams(params);
+      }
     });
   };
 
@@ -49,6 +53,7 @@ export default function CompaniesPage() {
       if (tabName !== 'exhibitors') {
         params.delete('exh_view');
         params.delete('cr_view');
+        clearStatusParams(params);
       }
       if (tabName !== 'reports') {
         params.delete('report_id');
@@ -112,8 +117,11 @@ export default function CompaniesPage() {
         onOpenFilters={() => setIsFilterDrawerOpen(true)}
         onCrViewChange={(viewName) =>
           setParam((p) => {
-            if (viewName === 'list') p.delete('cr_view');
-            else p.set('cr_view', viewName);
+            if (viewName === 'status') p.delete('cr_view');
+            else {
+              p.set('cr_view', viewName);
+              clearStatusParams(p);
+            }
           })
         }
       />

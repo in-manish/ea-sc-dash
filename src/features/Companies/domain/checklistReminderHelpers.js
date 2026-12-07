@@ -5,6 +5,7 @@ export const DEFAULT_CHECKLIST_REMINDER_SETTINGS = {
   version: 1,
   portal_base_url: '',
   reminder_offsets_days: [7, 1],
+  reminder_template: null,
 };
 
 export const REMIND_POLL_MS = 2500;
@@ -31,6 +32,13 @@ export function normalizeChecklistSettings(data) {
     reminder_offsets_days: Array.isArray(data?.reminder_offsets_days)
       ? data.reminder_offsets_days
       : [7, 1],
+    reminder_template: data?.reminder_template
+      ? {
+          id: data.reminder_template.id,
+          subject: data.reminder_template.subject || '',
+          isActive: Boolean(data.reminder_template.is_active),
+        }
+      : null,
   };
 }
 

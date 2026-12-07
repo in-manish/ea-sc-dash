@@ -26,20 +26,29 @@ async function getJson(url, token) {
 
 /**
  * GET /events/:id/company/export/ — CSV of every company (parents + co-exhibitors).
- * Server filename is "{event name}-{event id}.csv".
+ * Server filename is "Company-Directory_{Event-Name}_{eventId}_{YYYY-MM-DD_HHMMSS}_IST.csv".
  */
 export async function downloadCompanyExport(eventId, token) {
+  // EA's CompanyExportView has no CSV renderer, so a bare `Accept: text/csv` gets a 406
+  // ("Could not satisfy the request Accept header"). Also accepting JSON lets negotiation pass;
+  // the view still returns the CSV HttpResponse, and errors come back as JSON.
   const response = await fetch(`${getApiUrl()}/events/${eventId}/company/export/`, {
     method: 'GET',
-    headers: { Accept: 'text/csv', Authorization: `Token ${token}` },
+    headers: { Accept: 'text/csv, application/json', Authorization: `Token ${token}` },
   });
   await throwIfFailed(response);
   const blob = await response.blob();
   const filename = filenameFromContentDisposition(
     response.headers.get('Content-Disposition'),
-    `Event-${eventId}-Companies.csv`,
+    `Company-Directory_${eventId}.csv`,
   );
   return { blob, filename };
+}
+
+/** GET /events/:id/company/export/?send_to_emails=a,b — CSV emailed in the background (JSON message). */
+export function emailCompanyExport(eventId, token, { emails }) {
+  const params = new URLSearchParams({ send_to_emails: joinSendToEmails(emails) });
+  return getJson(`${getApiUrl()}/events/${eventId}/company/export/?${params}`, token);
 }
 
 /**
@@ -74,8 +83,35 @@ export function emailOrdersReport(eventId, token, { emails, statuses }) {
   );
 }
 
+/**
+ * GET /events/:id/contractor-report/ — CSV, one row per parent exhibitor with a contractor:
+ * company id / name / OBF, contractor details and contractor bands issued.
+ */
+export async function downloadContractorReport(eventId, token) {
+  const response = await fetch(`${getApiUrl()}/events/${eventId}/contractor-report/`, {
+    method: 'GET',
+    headers: { Accept: 'text/csv', Authorization: `Token ${token}` },
+  });
+  await throwIfFailed(response);
+  const blob = await response.blob();
+  const filename = filenameFromContentDisposition(
+    response.headers.get('Content-Disposition'),
+    `Event-${eventId}-ContractorReport.csv`,
+  );
+  return { blob, filename };
+}
+
+/** GET /events/:id/contractor-report/?send_to_emails=a,b — CSV emailed in the background (JSON message). */
+export function emailContractorReport(eventId, token, { emails }) {
+  const params = new URLSearchParams({ send_to_emails: joinSendToEmails(emails) });
+  return getJson(`${getApiUrl()}/events/${eventId}/contractor-report/?${params}`, token);
+}
+
 export const companyReportsApi = {
   downloadCompanyExport,
+  emailCompanyExport,
+  downloadContractorReport,
+  emailContractorReport,
   getInviteeReportColumns,
   emailInviteeReport,
   emailOrdersReport,

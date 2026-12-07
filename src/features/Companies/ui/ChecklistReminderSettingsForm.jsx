@@ -5,6 +5,7 @@ import {
   formatOffsetDays,
   parseOffsetDaysInput,
 } from '../domain/checklistReminderHelpers';
+import ChecklistReminderTemplateStatus from './ChecklistReminderTemplateStatus';
 
 export default function ChecklistReminderSettingsForm({
   eventId,
@@ -57,6 +58,8 @@ export default function ChecklistReminderSettingsForm({
         offsets. Does not manage checklist steps.
       </p>
 
+      <ChecklistReminderTemplateStatus eventId={eventId} settings={settings} />
+
       <label className="flex items-center gap-2 mb-4 cursor-pointer">
         <input
           type="checkbox"
@@ -81,7 +84,7 @@ export default function ChecklistReminderSettingsForm({
 
       <label className="flex flex-col gap-1 mb-4">
         <span className="text-xs font-medium text-text-secondary">
-          Reminder offsets (days before deadline)
+          Days before event start and step deadlines
         </span>
         <input
           type="text"
@@ -91,7 +94,7 @@ export default function ChecklistReminderSettingsForm({
           onChange={(e) => setOffsetsText(e.target.value)}
         />
         <span className="text-xs text-text-tertiary">
-          Unique positive integers. Empty = no auto reminders.
+          Unique positive integers, e.g. 7, 1 = a reminder 7 days and 1 day before the event starts and before each step's deadline (at most one automatic email per company per day). Empty = no auto reminders.
         </span>
       </label>
 
