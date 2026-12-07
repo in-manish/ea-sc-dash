@@ -26,7 +26,7 @@ async function getJson(url, token) {
 
 /**
  * GET /events/:id/company/export/ — CSV of every company (parents + co-exhibitors).
- * Server filename is "{event name}-{event id}.csv".
+ * Server filename is "Company-Directory_{Event-Name}_{eventId}_{YYYY-MM-DD_HHMMSS}_IST.csv".
  */
 export async function downloadCompanyExport(eventId, token) {
   // EA's CompanyExportView has no CSV renderer, so a bare `Accept: text/csv` gets a 406
@@ -40,9 +40,15 @@ export async function downloadCompanyExport(eventId, token) {
   const blob = await response.blob();
   const filename = filenameFromContentDisposition(
     response.headers.get('Content-Disposition'),
-    `Event-${eventId}-Companies.csv`,
+    `Company-Directory_${eventId}.csv`,
   );
   return { blob, filename };
+}
+
+/** GET /events/:id/company/export/?send_to_emails=a,b — CSV emailed in the background (JSON message). */
+export function emailCompanyExport(eventId, token, { emails }) {
+  const params = new URLSearchParams({ send_to_emails: joinSendToEmails(emails) });
+  return getJson(`${getApiUrl()}/events/${eventId}/company/export/?${params}`, token);
 }
 
 /**
@@ -103,6 +109,7 @@ export function emailContractorReport(eventId, token, { emails }) {
 
 export const companyReportsApi = {
   downloadCompanyExport,
+  emailCompanyExport,
   downloadContractorReport,
   emailContractorReport,
   getInviteeReportColumns,

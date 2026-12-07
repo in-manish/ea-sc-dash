@@ -28,10 +28,11 @@ export const COMPANY_REPORT_SAMPLES = {
     columns: [
       'Company Name', 'Website', 'Stall Number', 'Category', 'Product', 'Parent Exhibitor',
       'Space Type', 'Fascia Detail', 'Additional Requirements', 'Invitees Count',
+      'Trade Visitor Invitees', 'Hosted Buyer Invitees',
     ],
     rows: [
-      ['Bluewave Holidays', 'bluewave.example', 'C-12', 'Tour Operator', 'Cruise, MICE', '', 'Shell', 'BLUEWAVE HOLIDAYS', '(Chair-4), (Table-1)', '40'],
-      ['Coral Stays', 'coralstays.example', 'C-12', 'Accommodation', 'Hotels / Resorts', 'Bluewave Holidays', '', '', '', '5'],
+      ['Bluewave Holidays', 'bluewave.example', 'C-12', 'Tour Operator', 'Cruise, MICE', '', 'Built Up', 'BLUEWAVE HOLIDAYS', 'Chair x4; Table x1', '40', '30', '10'],
+      ['Coral Stays', 'coralstays.example', 'C-12', 'Accommodation', 'Hotels / Resorts', 'Bluewave Holidays', '', '', '', '5', '5', '0'],
     ],
   },
   engagement_csv: {

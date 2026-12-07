@@ -243,7 +243,7 @@ Organizer company create/edit/detail helpers for the EA dashboard.
 - Catalog (`domain/companyReportCatalog.js`): `company_metrics` (on screen), `exhibitor_csv`, `company_export`,
   `engagement_csv`, `invitee_report`, `contractor_report`, `ar_orders`. `CompanyReportRunner` opens the existing modal for the first, second and
   fourth; `CompanyQuickReportModal` handles the rest.
-- `GET /events/:id/company/export/` — CSV of every company (parents + co-exhibitors); filename from Content-Disposition.
+- `GET /events/:id/company/export/` — CSV of every company (parents + co-exhibitors); filename from Content-Disposition (`Company-Directory_{Event}_{id}_{time}_IST.csv`). `?send_to_emails=a,b` → emailed in the background, JSON message (`emailCompanyExport`).
 - `GET /events/:id/contractor-report/` — CSV, one row per parent exhibitor with a contractor (company id / name / OBF,
   contractor details, `Contractor Bands`); `?send_to_emails=` emails it (JSON message). Download + email in `CompanyQuickReportModal`.
 - `GET /events/:id/invitee-report/?list_columns=true` → `{ columns: [{ key, label, group, description }], default_columns }`

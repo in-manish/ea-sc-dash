@@ -10,7 +10,7 @@ import OrderStatusPicker, { InviteeColumnPicker } from './OrderStatusPicker';
 
 /**
  * Run dialog for the reports wired in the Companies → Reports tab:
- * company_export (download), contractor_report (download + email), invitee_report (email),
+ * company_export (download + email), contractor_report (download + email), invitee_report (email),
  * ar_orders (email + status filter).
  */
 export default function CompanyQuickReportModal({ report, eventId, token, onClose }) {
@@ -45,6 +45,7 @@ export default function CompanyQuickReportModal({ report, eventId, token, onClos
   const sendRequest = () => {
     if (isOrders) return companyReportsApi.emailOrdersReport(eventId, token, { emails, statuses });
     if (isContractor) return companyReportsApi.emailContractorReport(eventId, token, { emails });
+    if (isExport) return companyReportsApi.emailCompanyExport(eventId, token, { emails });
     return companyReportsApi.emailInviteeReport(eventId, token, {
       emails,
       columns: picker.supported ? picker.selected : undefined,
@@ -101,16 +102,14 @@ export default function CompanyQuickReportModal({ report, eventId, token, onClos
             </button>
           )}
 
-          {!isExport && (
-            <EmailPane
-              emails={emails}
-              setEmails={setEmails}
-              busy={action.busy || (isOrders && statuses.length === 0) || noColumns}
-              sending={action.sending}
-              hasSelected={false}
-              onSend={handleSend}
-            />
-          )}
+          <EmailPane
+            emails={emails}
+            setEmails={setEmails}
+            busy={action.busy || (isOrders && statuses.length === 0) || noColumns}
+            sending={action.sending}
+            hasSelected={false}
+            onSend={handleSend}
+          />
 
           <FeedbackMessages success={action.success} error={action.error} />
         </div>
