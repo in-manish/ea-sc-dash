@@ -27,14 +27,6 @@ export const formatDetailValue = (value) => {
 
 const field = (label, value) => ({ label, value: formatDetailValue(value) });
 
-/** 'Pending: SnapCard unreachable…' style text for badge.sc_link_status + sc_link_note. */
-const scLinkStatusText = (attendee) => {
-    const status = attendee.sc_link_status;
-    if (!status) return null;
-    const label = status.charAt(0).toUpperCase() + status.slice(1);
-    return attendee.sc_link_note ? `${label}: ${attendee.sc_link_note}` : label;
-};
-
 export const getGroupedFields = (attendee) => {
     if (!attendee) return {};
 
@@ -79,8 +71,7 @@ export const getGroupedFields = (attendee) => {
     registrationFields.push(
         field('Upload ID', attendee.upload_id),
         field('EVC ID', attendee.evc_id),
-        field('SnapCard Linked', attendee.is_sc_linked == null ? null : (attendee.is_sc_linked ? 'Yes' : 'No')),
-        field('SnapCard Link Status', scLinkStatusText(attendee))
+        field('SnapCard Linked', attendee.is_sc_linked == null ? null : (attendee.is_sc_linked ? 'Yes' : 'No'))
     );
 
     return {
