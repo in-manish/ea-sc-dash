@@ -264,7 +264,14 @@ const Login = () => {
                         </div>
                     </form>
                 )}
-                <div className="mt-8 pt-6 border-t border-border text-center">
+                <div className="mt-8 pt-6 border-t border-border text-center flex flex-col gap-3">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/login-snapcard')}
+                        className="text-sm text-text-secondary hover:text-accent transition-colors mx-auto"
+                    >
+                        EA organizer / staff: log in with SnapCard
+                    </button>
                     <button 
                         onClick={() => navigate('/login-local')}
                         className="text-sm text-text-secondary hover:text-accent transition-colors flex items-center justify-center gap-2 mx-auto"

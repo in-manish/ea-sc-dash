@@ -28,6 +28,7 @@ React organizer dashboard for event operations (attendees, companies, agenda, et
 | ManageUsers | `src/features/ManageUsers/` | Staff users / permissions |
 | ScManageUsers | `src/features/ScManageUsers/` | SC admin users + saved cards |
 | ScAuth / Profile | `src/features/ScAuth/`, `src/features/ScProfile/` | SC ADMIN login gate + profile |
+| SnapCardLogin | `src/features/SnapCardLogin/`, `src/pages/LoginSnapCard.jsx` | EA organizer / staff login with SnapCard (OTP → EA session token, single sign-in) |
 | ScEmailTemplates | `src/features/ScEmailTemplates/` | SC admin list; EA-like manage/edit modal |
 | WhatsApp | `src/features/WhatsApp/` | Communication WhatsApp templates: archive (not delete), Active/Archived list |
 | EaEmail | `src/components/email/` | Communication Email: category + templates; browse HTML into body |
@@ -97,6 +98,7 @@ React organizer dashboard for event operations (attendees, companies, agenda, et
 | Speaker/moderator payload shape | `src/features/Agenda/domain/normalizePeople.js` |
 | SC manage users / detail page | `src/features/ScManageUsers/ui/UserDetailsPage.jsx`, `ManageUsersPage.jsx` |
 | SC users list filter by id | `ui/ManageUsersFilters.jsx` + `hooks/useScManageUsersList.js` (`GET /evc/admin/users/?id=`) |
+| EA login with SnapCard (`/login-snapcard`) | `src/features/SnapCardLogin/` (api → domain → hooks → ui), `src/pages/LoginSnapCard.jsx` |
 | SC ADMIN login / profile | `src/features/ScAuth/domain/scLoginUser.js`, `src/features/ScProfile/ui/ScProfilePage.jsx` |
 | Auth restore / host URL | `src/contexts/authSession.js`, `src/storage/webStorage.js`, `src/App.jsx`, `src/components/ProtectedRoute.jsx` |
 | Auth logout / other tabs | `src/contexts/useCrossTabAuthSync.js` + `AuthContext.jsx` + `webStorage.js` (`discardTabSessionIfLoggedOut`) |

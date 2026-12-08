@@ -5,6 +5,7 @@ import { AlertProvider } from './contexts/AlertContext';
 import { ImageEditorProvider } from './components/imageEditor';
 import Login from './pages/Login';
 import LoginLocal from './pages/LoginLocal';
+import LoginSnapCard from './pages/LoginSnapCard';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import HomeLayoutEA from './layouts/HomeLayout';
@@ -76,6 +77,7 @@ const AppRoutes = ({ currentMode }) => {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/login-local" element={<LoginLocal />} />
+      <Route path="/login-snapcard" element={<LoginSnapCard />} />
       <Route path="/exhibitor-portal" element={<ExhibitorPortalLanding />} />
 
       <Route path="/" element={homeShell}>

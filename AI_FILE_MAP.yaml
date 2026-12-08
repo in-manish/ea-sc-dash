@@ -207,6 +207,22 @@ tasks:
       combo still has a token. Logout must drop the other tab's sessionStorage
       copy (localStorage is already empty) via BroadcastChannel + storage
       event + visibility resync; otherwise that tab stays signed in.
+  ea_snapcard_login:
+    files:
+      - src/features/SnapCardLogin/api/snapCardLoginApi.js
+      - src/features/SnapCardLogin/domain/snapCardPayloads.js
+      - src/features/SnapCardLogin/hooks/useSnapCardLogin.js
+      - src/features/SnapCardLogin/ui/SnapCardLoginForm.jsx
+      - src/pages/LoginSnapCard.jsx
+      - src/contexts/AuthContext.jsx
+      - src/config.js
+    routes:
+      - /login-snapcard
+    notes: >
+      SnapCard request_otp + login (SC base URL) -> EA POST /evc/auth/session/ (SC-Token)
+      -> GET /evc/me/staff/ (EA-TOKEN). The EA session token is stored as the EA token and sent
+      as "Authorization: Token <session token>" (EA CustomAuth accepts it). user.auth_scheme =
+      'ea-session'; logout calls /evc/auth/logout/. Expires after 1 day (401 -> login again).
   attendee_meeting_report:
     files:
       - src/features/Attendees/api/meetingReportApi.js

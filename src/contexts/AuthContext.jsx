@@ -17,6 +17,7 @@ import {
     buildProjectHomeUrl,
 } from './authSession';
 import { storageSet } from '../storage/webStorage';
+import { endEASession } from '../features/SnapCardLogin/api/snapCardLoginApi';
 import { broadcastAuthLogout, useCrossTabAuthSync } from './useCrossTabAuthSync';
 
 const AuthContext = createContext(null);
@@ -75,6 +76,8 @@ export const AuthProvider = ({ children }) => {
     };
 
     const logout = () => {
+        // SnapCard login: also end this device's EA session (best effort; it expires in 1 day anyway).
+        if (user?.auth_scheme === 'ea-session' && token) endEASession(token).catch(() => {});
         clearStoredSession(currentMode, currentEnv);
         broadcastAuthLogout(currentMode, currentEnv);
         applyLoggedOutState();

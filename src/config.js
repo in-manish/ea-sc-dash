@@ -145,6 +145,15 @@ export const getApiUrl = () => {
   return (getActiveConfig(env, project).BASE_URL || '').replace(/\/$/, '');
 };
 
+/** API base URL of a given project (EA | SC) in the current env; LOCAL honours that project's override. */
+export const getProjectApiUrl = (project, env = getEnv()) => {
+  if (env === APP_ENVS.LOCAL) {
+    const override = storageGet(STORAGE.localUrl(project));
+    if (override) return override.replace(/\/$/, '');
+  }
+  return (getActiveConfig(env, project).BASE_URL || '').replace(/\/$/, '');
+};
+
 export const setLocalBaseUrl = (url) => {
   storageSet(STORAGE.localUrl(getProject()), url.replace(/\/$/, ''));
 };
