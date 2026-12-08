@@ -18,6 +18,7 @@ import {
 } from './authSession';
 import { storageSet } from '../storage/webStorage';
 import { endEASession } from '../features/SnapCardLogin/api/snapCardLoginApi';
+import { useEASessionRefresh } from '../features/SnapCardLogin/hooks/useEASessionRefresh';
 import { broadcastAuthLogout, useCrossTabAuthSync } from './useCrossTabAuthSync';
 
 const AuthContext = createContext(null);
@@ -82,6 +83,20 @@ export const AuthProvider = ({ children }) => {
         broadcastAuthLogout(currentMode, currentEnv);
         applyLoggedOutState();
     };
+
+    // SnapCard login: swap in the renewed EA session token (same user, new 1-day token).
+    const replaceEASession = (eaToken, expiresAt) => {
+        const updatedUser = {
+            ...user,
+            auth_token: { ...(user?.auth_token || {}), key: eaToken },
+            snapcard: { ...(user?.snapcard || {}), expires_at: expiresAt },
+        };
+        persistSessionFields(currentMode, currentEnv, { user: updatedUser, token: eaToken });
+        setUser(updatedUser);
+        setToken(eaToken);
+    };
+
+    useEASessionRefresh(user, replaceEASession, logout);
 
     const selectEvent = (event) => {
         setSelectedEvent(event);

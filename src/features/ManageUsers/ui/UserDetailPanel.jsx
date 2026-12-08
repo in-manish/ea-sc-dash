@@ -7,6 +7,7 @@ import { getManageUser, updateManageUser, setManageUserPermissions } from '../ap
 import { PERMISSION_LABEL_BY_VALUE } from '../domain/permissions';
 import EditUserModal from './EditUserModal';
 import EditPermissionsModal from './EditPermissionsModal';
+import { SnapCardLinkDetail } from './SnapCardLink';
 
 const DetailRow = ({ label, value, mono = false, children }) => (
     <div className="py-3 border-b border-border last:border-0">
@@ -208,6 +209,14 @@ const UserDetailPanel = ({ userId, onClose, onUpdated }) => {
                                 <DetailRow label="UUID" value={user.uuid} mono />
                                 <DetailRow label="Username" value={user.username} mono />
                                 <DetailRow label="Name" value={user.name} />
+                                <SnapCardLinkDetail
+                                    user={user}
+                                    onLinked={(updated) => {
+                                        setUser(updated);
+                                        setSuccessMessage('Linked to SnapCard.');
+                                        onUpdated?.(updated);
+                                    }}
+                                />
                                 <DetailRow label="Company">
                                     {user.company ? (
                                         <span className="inline-flex items-center gap-1.5">

@@ -212,6 +212,7 @@ tasks:
       - src/features/SnapCardLogin/api/snapCardLoginApi.js
       - src/features/SnapCardLogin/domain/snapCardPayloads.js
       - src/features/SnapCardLogin/hooks/useSnapCardLogin.js
+      - src/features/SnapCardLogin/hooks/useEASessionRefresh.js
       - src/features/SnapCardLogin/ui/SnapCardLoginForm.jsx
       - src/pages/LoginSnapCard.jsx
       - src/contexts/AuthContext.jsx
@@ -222,7 +223,20 @@ tasks:
       SnapCard request_otp + login (SC base URL) -> EA POST /evc/auth/session/ (SC-Token)
       -> GET /evc/me/staff/ (EA-TOKEN). The EA session token is stored as the EA token and sent
       as "Authorization: Token <session token>" (EA CustomAuth accepts it). user.auth_scheme =
-      'ea-session'; logout calls /evc/auth/logout/. Expires after 1 day (401 -> login again).
+      'ea-session'; logout calls /evc/auth/logout/. user.snapcard = {token, expires_at}:
+      useEASessionRefresh (in AuthContext) renews the 1-day EA session 15 min before expiry and on
+      tab focus via /evc/auth/session/; SnapCard 401 -> logout.
+  ea_manage_users_snapcard_link:
+    files:
+      - src/features/ManageUsers/ui/SnapCardLink.jsx
+      - src/features/ManageUsers/ui/ManageUsersPage.jsx
+      - src/features/ManageUsers/ui/UserDetailPanel.jsx
+      - src/features/ManageUsers/api/manageUsersApi.js
+      - src/features/ManageUsers/hooks/useManageUsers.js
+    notes: >
+      Manage Users shows each user's SnapCard link (manage/users sc_link: linked / not_linked /
+      needs_contact / not_staff), filters by ?sc_link=linked|not_linked, and the detail panel's
+      "Link now" calls POST /manage/users/<id>/sc-link/ (single sign-in).
   attendee_meeting_report:
     files:
       - src/features/Attendees/api/meetingReportApi.js

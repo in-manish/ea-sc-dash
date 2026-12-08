@@ -39,7 +39,9 @@ export const useSnapCardLogin = (onSignedIn) => {
     const staff = await fetchMyStaff(eaToken);
     if (staff.status === 403) throw new Error(NO_STAFF_ACCESS);
     if (!staff.ok) throw new Error(errorText(staff.data, 'Could not load your EA account.'));
-    onSignedIn({ ...staff.data, auth_token: { key: eaToken }, auth_scheme: 'ea-session' }, eaToken);
+    // snapcard: kept to renew the 1-day EA session (useEASessionRefresh).
+    const snapcard = { token: scToken, expires_at: session.data.expires_at };
+    onSignedIn({ ...staff.data, auth_token: { key: eaToken }, auth_scheme: 'ea-session', snapcard }, eaToken);
   });
 
   return { otpSent, setOtpSent, loading, error, sendCode, signIn };

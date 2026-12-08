@@ -26,6 +26,7 @@ export async function listManageUsers(token, options = {}) {
         email,
         phone_number,
         username,
+        sc_link,
         page = 1,
         size = 20,
     } = options;
@@ -38,6 +39,7 @@ export async function listManageUsers(token, options = {}) {
     if (email?.trim()) params.set('email', email.trim());
     if (phone_number?.trim()) params.set('phone_number', phone_number.trim());
     if (username?.trim()) params.set('username', username.trim());
+    if (sc_link) params.set('sc_link', sc_link);
 
     const response = await fetch(`${getApiUrl()}/manage/users/?${params.toString()}`, {
         method: 'GET',
@@ -179,6 +181,29 @@ export async function setManageUserPermissions(token, userId, permissions) {
 
     if (!response.ok) {
         throw await parseError(response, `Failed to update permissions (${response.status})`);
+    }
+
+    return response.json();
+}
+
+/**
+ * Link a staff user to their SnapCard account now (single sign-in).
+ * 200 → { result, user }; 400 / 503 → Error with body.message (needs contact, conflict, SnapCard down).
+ */
+export async function linkManageUserToSnapCard(token, userId) {
+    const response = await fetch(`${getApiUrl()}/manage/users/${userId}/sc-link/`, {
+        method: 'POST',
+        headers: authHeaders(token),
+    });
+
+    if (response.status === 401 || response.status === 403) {
+        const err = new Error('Organizer access required to link users.');
+        err.status = response.status;
+        throw err;
+    }
+
+    if (!response.ok) {
+        throw await parseError(response, `Could not link to SnapCard (${response.status})`);
     }
 
     return response.json();

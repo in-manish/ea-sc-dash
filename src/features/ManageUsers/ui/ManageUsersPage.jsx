@@ -9,6 +9,7 @@ import { createManageUser } from '../api/manageUsersApi';
 import PermissionMultiSelect from './PermissionMultiSelect';
 import CreateUserModal from './CreateUserModal';
 import UserDetailPanel from './UserDetailPanel';
+import { SnapCardLinkBadge, SnapCardLinkFilter } from './SnapCardLink';
 import { PERMISSION_LABEL_BY_VALUE, isAllPermissionsSelected } from '../domain/permissions';
 
 const formatPhone = (user) => {
@@ -165,6 +166,7 @@ const ManageUsersPage = () => {
                             emptyMeansAll
                         />
                     </div>
+                    <SnapCardLinkFilter value={filters.sc_link} onChange={(value) => setFilter('sc_link', value)} />
                     <button
                         type="button"
                         onClick={() => setShowAdvanced((v) => !v)}
@@ -267,18 +269,19 @@ const ManageUsersPage = () => {
                                 <th className="px-6 py-4 text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Company</th>
                                 <th className="px-6 py-4 text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Permissions</th>
                                 <th className="px-6 py-4 text-[10px] font-bold text-text-tertiary uppercase tracking-widest">Status</th>
+                                <th className="px-6 py-4 text-[10px] font-bold text-text-tertiary uppercase tracking-widest">SnapCard</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-border">
                             {isLoading ? (
                                 <tr>
-                                    <td colSpan={6} className="text-center p-12 text-text-secondary">
+                                    <td colSpan={7} className="text-center p-12 text-text-secondary">
                                         <Loader2 className="animate-spin text-accent mx-auto" size={24} />
                                     </td>
                                 </tr>
                             ) : users.length === 0 ? (
                                 <tr>
-                                    <td colSpan={6} className="p-12">
+                                    <td colSpan={7} className="p-12">
                                         <div className="flex flex-col items-center gap-3 text-center">
                                             <div className="w-12 h-12 rounded-xl bg-bg-secondary flex items-center justify-center text-text-tertiary">
                                                 <Users size={20} />
@@ -394,6 +397,9 @@ const ManageUsersPage = () => {
                                                         Inactive
                                                     </span>
                                                 )}
+                                            </td>
+                                            <td className="px-6 py-4 align-middle">
+                                                <SnapCardLinkBadge scLink={user.sc_link} />
                                             </td>
                                         </tr>
                                     );

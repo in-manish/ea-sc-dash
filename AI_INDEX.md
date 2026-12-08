@@ -25,7 +25,7 @@ React organizer dashboard for event operations (attendees, companies, agenda, et
 | Agenda | `src/features/Agenda/` | List + flat edit for speakers/moderators |
 | Attendees | `src/features/Attendees/` | List, create, edit badge, WhatsApp, email drafts, e-badge, report, bulk CSV upload + dry-run validator, event upload history (Attendees tab) |
 | Companies | `src/features/Companies/` | EA list (sort) + create/edit/detail + portal checklist + reminder tab + exhibitor CSV report + engagement funnel + engagement report CSV + company CSV upload history (Uploads page Companies tab) + Reports tab (catalog of all company reports) |
-| ManageUsers | `src/features/ManageUsers/` | Staff users / permissions |
+| ManageUsers | `src/features/ManageUsers/` | Staff users / permissions; SnapCard link status + "Link now" (`ui/SnapCardLink.jsx`) |
 | ScManageUsers | `src/features/ScManageUsers/` | SC admin users + saved cards |
 | ScAuth / Profile | `src/features/ScAuth/`, `src/features/ScProfile/` | SC ADMIN login gate + profile |
 | SnapCardLogin | `src/features/SnapCardLogin/`, `src/pages/LoginSnapCard.jsx` | EA organizer / staff login with SnapCard (OTP → EA session token, single sign-in) |
@@ -98,7 +98,7 @@ React organizer dashboard for event operations (attendees, companies, agenda, et
 | Speaker/moderator payload shape | `src/features/Agenda/domain/normalizePeople.js` |
 | SC manage users / detail page | `src/features/ScManageUsers/ui/UserDetailsPage.jsx`, `ManageUsersPage.jsx` |
 | SC users list filter by id | `ui/ManageUsersFilters.jsx` + `hooks/useScManageUsersList.js` (`GET /evc/admin/users/?id=`) |
-| EA login with SnapCard (`/login-snapcard`) | `src/features/SnapCardLogin/` (api → domain → hooks → ui), `src/pages/LoginSnapCard.jsx` |
+| EA login with SnapCard (`/login-snapcard`) | `src/features/SnapCardLogin/` (api → domain → hooks → ui), `src/pages/LoginSnapCard.jsx`; session renewal `hooks/useEASessionRefresh.js` |
 | SC ADMIN login / profile | `src/features/ScAuth/domain/scLoginUser.js`, `src/features/ScProfile/ui/ScProfilePage.jsx` |
 | Auth restore / host URL | `src/contexts/authSession.js`, `src/storage/webStorage.js`, `src/App.jsx`, `src/components/ProtectedRoute.jsx` |
 | Auth logout / other tabs | `src/contexts/useCrossTabAuthSync.js` + `AuthContext.jsx` + `webStorage.js` (`discardTabSessionIfLoggedOut`) |

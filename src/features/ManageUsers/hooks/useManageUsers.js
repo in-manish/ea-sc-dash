@@ -16,6 +16,7 @@ const readFilters = (searchParams) => ({
     email: searchParams.get('email') || '',
     phone_number: searchParams.get('phone_number') || '',
     username: searchParams.get('username') || '',
+    sc_link: searchParams.get('sc_link') || '',
     page: Math.max(1, parseInt(searchParams.get('page'), 10) || 1),
     size: Math.max(1, parseInt(searchParams.get('size'), 10) || DEFAULT_SIZE),
 });
@@ -95,6 +96,7 @@ export function useManageUsers() {
                 email: filters.email,
                 phone_number: filters.phone_number,
                 username: filters.username,
+                sc_link: filters.sc_link,
                 page: filters.page,
                 size: filters.size,
             };
@@ -151,6 +153,7 @@ export function useManageUsers() {
         filters.email,
         filters.phone_number,
         filters.username,
+        filters.sc_link,
         filters.page,
         filters.size,
         refreshKey,
@@ -166,6 +169,7 @@ export function useManageUsers() {
         || filters.email
         || filters.phone_number
         || filters.username
+        || filters.sc_link
     );
 
     return {
