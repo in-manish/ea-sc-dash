@@ -24,7 +24,7 @@ const AttendeeTypes = () => {
     // Modal & Action State
     const [isAttendeeModalOpen, setIsAttendeeModalOpen] = useState(false);
     const [editingAttendeeType, setEditingAttendeeType] = useState(null);
-    const [attendeeTypeForm, setAttendeeTypeForm] = useState({ name: '', is_special: false, is_badge_downloadable: false });
+    const [attendeeTypeForm, setAttendeeTypeForm] = useState({ name: '', is_special: false, is_badge_downloadable: false, meeting_diary_enabled: true });
     const [isAttendeeSaving, setIsAttendeeSaving] = useState(false);
     const [isActionLoading, setIsActionLoading] = useState(false);
 
@@ -57,7 +57,9 @@ const AttendeeTypes = () => {
 
     const handleOpenAttendeeModal = (type = null) => {
         setEditingAttendeeType(type);
-        setAttendeeTypeForm(type ? { name: type.name, is_special: !!type.is_special, is_badge_downloadable: !!type.is_badge_downloadable } : { name: '', is_special: false, is_badge_downloadable: false });
+        setAttendeeTypeForm(type
+            ? { name: type.name, is_special: !!type.is_special, is_badge_downloadable: !!type.is_badge_downloadable, meeting_diary_enabled: type.meeting_diary_enabled !== false }
+            : { name: '', is_special: false, is_badge_downloadable: false, meeting_diary_enabled: true });
         setIsAttendeeModalOpen(true);
     };
 
