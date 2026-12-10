@@ -21,7 +21,7 @@ export const snapCardLogin = (payload) =>
 
 /** SnapCard token → EA session token (1 day). */
 export const startEASession = (scToken) =>
-  send(eaUrl('/evc/auth/session/'), { method: 'POST', headers: { ...JSON_HEADERS, 'SC-Token': scToken } });
+  send(eaUrl('/evc/auth/session/'), { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify({ sc_token: scToken }) });
 
 /** Staff user behind the EA session: same shape as /organizers/signin/ without auth_token. */
 export const fetchMyStaff = (eaToken) =>
