@@ -69,7 +69,9 @@ const Login = () => {
                 return;
             }
 
-            if (response.otp_required) {
+            if (response.error) {
+                setError(response.error);
+            } else if (response.otp_required) {
                 setStep(3);
             } else if (response.auth_token) {
                 // Direct login without OTP (just in case)

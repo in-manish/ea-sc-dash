@@ -76,7 +76,7 @@ const CreateUserModal = ({ isOpen, onClose, onSubmit, isSaving, serverError }) =
                         </div>
                         <div>
                             <h3 className="text-lg font-bold text-text-primary">Create User</h3>
-                            <p className="text-xs text-text-tertiary mt-0.5">Username, password, and email or phone required</p>
+                            <p className="text-xs text-text-tertiary mt-0.5">Username, password, and email or phone required. Name, email and phone are saved on the person's SnapCard account.</p>
                         </div>
                     </div>
                     <button

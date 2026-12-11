@@ -332,11 +332,6 @@ const ManageUsersPage = () => {
                                                             <Mail size={13} className="text-text-tertiary shrink-0" />
                                                             <span className="truncate max-w-[200px]">{user.email}</span>
                                                         </div>
-                                                        {user.alt_email && (
-                                                            <div className="text-[11px] text-text-tertiary pl-5 truncate max-w-[200px]">
-                                                                {user.alt_email}
-                                                            </div>
-                                                        )}
                                                     </div>
                                                 ) : (
                                                     <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider italic">N/A</span>
@@ -349,11 +344,6 @@ const ManageUsersPage = () => {
                                                             <Phone size={13} className="text-text-tertiary shrink-0" />
                                                             <span>{phone}</span>
                                                         </div>
-                                                        {user.alt_phone_number && (
-                                                            <div className="text-[11px] text-text-tertiary pl-5">
-                                                                {user.alt_phone_number}
-                                                            </div>
-                                                        )}
                                                     </div>
                                                 ) : (
                                                     <span className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider italic">N/A</span>

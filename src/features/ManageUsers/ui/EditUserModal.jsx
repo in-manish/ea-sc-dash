@@ -36,7 +36,6 @@ const EditUserModal = ({ isOpen, onClose, user, onSubmit, isSaving, serverError 
         const username = form.username.trim();
         const email = form.email.trim();
         const phone_number = form.phone_number.trim();
-        const name = form.name.trim();
         const company = form.company.trim();
         const country_code = form.country_code.trim().replace(/^\+/, '');
         const password = form.password;
@@ -52,17 +51,17 @@ const EditUserModal = ({ isOpen, onClose, user, onSubmit, isSaving, serverError 
 
         const payload = {};
         if (username !== (user.username || '')) payload.username = username;
-        if (name !== (user.name || '')) payload.name = name;
         if (email !== (user.email || '')) payload.email = email;
         if (phone_number !== (user.phone_number || '')) payload.phone_number = phone_number;
         if (company !== (user.company || '')) payload.company = company;
         if (country_code !== String(user.country_code || '')) payload.country_code = country_code;
         if (password) payload.password = password;
 
-        // Always send email/phone when either changed so server can validate pair
-        if (payload.email !== undefined || payload.phone_number !== undefined) {
+        // Email / phone changed -> the user is linked to that SnapCard person (found or created).
+        if (payload.email !== undefined || payload.phone_number !== undefined || payload.country_code !== undefined) {
             payload.email = email;
             payload.phone_number = phone_number;
+            payload.country_code = country_code;
         }
 
         if (Object.keys(payload).length === 0) {
@@ -86,7 +85,7 @@ const EditUserModal = ({ isOpen, onClose, user, onSubmit, isSaving, serverError 
                         <div>
                             <h3 className="text-lg font-bold text-text-primary">Edit User</h3>
                             <p className="text-xs text-text-tertiary mt-0.5">
-                                Profile & password only — permissions unchanged
+                                Login, password, company and SnapCard link — permissions unchanged
                             </p>
                         </div>
                     </div>
@@ -138,12 +137,12 @@ const EditUserModal = ({ isOpen, onClose, user, onSubmit, isSaving, serverError 
                         </div>
 
                         <div className="space-y-1.5 sm:col-span-2">
-                            <label className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider">Display name</label>
+                            <label className="text-[10px] font-bold text-text-tertiary uppercase tracking-wider">Display name (from SnapCard)</label>
                             <input
                                 type="text"
                                 value={form.name}
-                                onChange={(e) => setField('name', e.target.value)}
-                                disabled={isSaving}
+                                readOnly
+                                disabled
                                 className="w-full px-3 py-2.5 bg-bg-secondary border border-border rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent"
                             />
                         </div>
@@ -194,7 +193,8 @@ const EditUserModal = ({ isOpen, onClose, user, onSubmit, isSaving, serverError 
                     </div>
 
                     <p className="text-[10px] text-text-tertiary">
-                        At least one of email or phone must remain set after save.
+                        Name, email and phone live on the SnapCard account. Changing email or phone links this
+                        user to the SnapCard person with that email / phone (found or created).
                     </p>
 
                     <div className="flex gap-3 pt-2">

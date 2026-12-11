@@ -187,13 +187,14 @@ export async function setManageUserPermissions(token, userId, permissions) {
 }
 
 /**
- * Link a staff user to their SnapCard account now (single sign-in).
- * 200 → { result, user }; 400 / 503 → Error with body.message (needs contact, conflict, SnapCard down).
+ * Link a staff user to the SnapCard person with this email / phone (found or created in SnapCard).
+ * contact: { email?, phone_number?, country_code? }. 200 → { result, user }; 400 → Error with body.message.
  */
-export async function linkManageUserToSnapCard(token, userId) {
+export async function linkManageUserToSnapCard(token, userId, contact) {
     const response = await fetch(`${getApiUrl()}/manage/users/${userId}/sc-link/`, {
         method: 'POST',
-        headers: authHeaders(token),
+        headers: { ...authHeaders(token), 'Content-Type': 'application/json' },
+        body: JSON.stringify(contact || {}),
     });
 
     if (response.status === 401 || response.status === 403) {

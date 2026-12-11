@@ -108,7 +108,6 @@ const UserDetailPanel = ({ userId, onClose, onUpdated }) => {
     if (!userId) return null;
 
     const phone = formatPhone(user);
-    const altPhone = user?.alt_phone_number;
 
     return (
         <>
@@ -244,6 +243,7 @@ const UserDetailPanel = ({ userId, onClose, onUpdated }) => {
                                 <Mail size={14} />
                                 Contact & permissions
                             </h3>
+                            <p className="text-[10px] text-text-tertiary mb-1">Name, email and phone come from the SnapCard account.</p>
                             <dl>
                                 <DetailRow label="Email">
                                     {user.email ? (
@@ -253,7 +253,6 @@ const UserDetailPanel = ({ userId, onClose, onUpdated }) => {
                                         </span>
                                     ) : null}
                                 </DetailRow>
-                                <DetailRow label="Alt email" value={user.alt_email} />
                                 <DetailRow label="Phone">
                                     {phone ? (
                                         <span className="inline-flex items-center gap-1.5">
@@ -262,7 +261,6 @@ const UserDetailPanel = ({ userId, onClose, onUpdated }) => {
                                         </span>
                                     ) : null}
                                 </DetailRow>
-                                <DetailRow label="Alt phone" value={altPhone} />
                                 <DetailRow label="Permissions">
                                     {(user.permissions || []).length > 0 ? (
                                         <div className="flex flex-wrap gap-1.5 mt-0.5">

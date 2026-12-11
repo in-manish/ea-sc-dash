@@ -132,11 +132,10 @@ const UserManagement = () => {
             const targetOrgType = userForm.org_type;
 
             if (editingUser) {
-                // For updates, password is optional
-                if (!payload.password.trim()) {
-                    delete payload.password;
-                }
-                await userService.updateStaffUser(eventId, targetOrgType, editingUser.id, token, payload);
+                // Edit changes username / password only; contact lives on the SnapCard account.
+                const update = { username: payload.username };
+                if (payload.password.trim()) update.password = payload.password;
+                await userService.updateStaffUser(eventId, targetOrgType, editingUser.id, token, update);
                 setMessage({ type: 'success', text: 'Staff user updated successfully.' });
             } else {
                 await userService.createStaffUser(eventId, targetOrgType, token, payload);
@@ -444,15 +443,21 @@ const UserManagement = () => {
                                     )}
                                 </div>
 
+                                <p className="text-[10px] text-text-tertiary font-bold px-1 sm:col-span-2">
+                                    {editingUser
+                                        ? 'Name, email and phone come from the SnapCard account and are not edited here.'
+                                        : 'Optional. Name, email and phone are saved on the SnapCard account (found or created); kiosk users can leave them empty.'}
+                                </p>
+
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-text-tertiary uppercase tracking-[0.2em] ml-1">Display Name</label>
                                     <input
                                         type="text"
                                         value={userForm.name}
                                         onChange={(e) => setUserForm({ ...userForm, name: e.target.value })}
-                                        className="w-full px-4 py-3 bg-bg-secondary/50 border-2 border-border/50 rounded-2xl text-sm font-bold focus:outline-none focus:border-accent focus:bg-white transition-all shadow-inner"
+                                        className="w-full px-4 py-3 bg-bg-secondary/50 border-2 border-border/50 rounded-2xl text-sm font-bold focus:outline-none focus:border-accent focus:bg-white transition-all shadow-inner disabled:opacity-60"
                                         placeholder="Full Name"
-                                        disabled={isSaving}
+                                        disabled={isSaving || !!editingUser}
                                     />
                                 </div>
 
@@ -462,9 +467,9 @@ const UserManagement = () => {
                                         type="email"
                                         value={userForm.email}
                                         onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
-                                        className="w-full px-4 py-3 bg-bg-secondary/50 border-2 border-border/50 rounded-2xl text-sm font-bold focus:outline-none focus:border-accent focus:bg-white transition-all shadow-inner"
+                                        className="w-full px-4 py-3 bg-bg-secondary/50 border-2 border-border/50 rounded-2xl text-sm font-bold focus:outline-none focus:border-accent focus:bg-white transition-all shadow-inner disabled:opacity-60"
                                         placeholder="email@example.com"
-                                        disabled={isSaving}
+                                        disabled={isSaving || !!editingUser}
                                     />
                                 </div>
 
@@ -474,9 +479,9 @@ const UserManagement = () => {
                                         type="text"
                                         value={userForm.country_code}
                                         onChange={(e) => setUserForm({ ...userForm, country_code: e.target.value })}
-                                        className="w-full px-4 py-3 bg-bg-secondary/50 border-2 border-border/50 rounded-2xl text-sm font-bold focus:outline-none focus:border-accent focus:bg-white transition-all shadow-inner"
+                                        className="w-full px-4 py-3 bg-bg-secondary/50 border-2 border-border/50 rounded-2xl text-sm font-bold focus:outline-none focus:border-accent focus:bg-white transition-all shadow-inner disabled:opacity-60"
                                         placeholder="+91"
-                                        disabled={isSaving}
+                                        disabled={isSaving || !!editingUser}
                                     />
                                 </div>
 
@@ -486,9 +491,9 @@ const UserManagement = () => {
                                         type="text"
                                         value={userForm.phone_number}
                                         onChange={(e) => setUserForm({ ...userForm, phone_number: e.target.value })}
-                                        className="w-full px-4 py-3 bg-bg-secondary/50 border-2 border-border/50 rounded-2xl text-sm font-bold focus:outline-none focus:border-accent focus:bg-white transition-all shadow-inner"
+                                        className="w-full px-4 py-3 bg-bg-secondary/50 border-2 border-border/50 rounded-2xl text-sm font-bold focus:outline-none focus:border-accent focus:bg-white transition-all shadow-inner disabled:opacity-60"
                                         placeholder="1234567890"
-                                        disabled={isSaving}
+                                        disabled={isSaving || !!editingUser}
                                     />
                                 </div>
                             </div>
