@@ -76,7 +76,7 @@ export const saveLastPath = (mode, env) => {
   persistSessionFields(mode, env, { lastPath: { pathname, search } });
 };
 
-const SESSION_ENVS = [APP_ENVS.STAGE, APP_ENVS.PROD, APP_ENVS.LOCAL];
+const SESSION_ENVS = [APP_ENVS.STAGE, APP_ENVS.SSO, APP_ENVS.PROD, APP_ENVS.LOCAL];
 const SESSION_PROJECTS = [PROJECTS.EA, PROJECTS.SC];
 
 /** Prefer stored project+env; otherwise any combo that still has a token. */

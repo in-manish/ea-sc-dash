@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import { ENV_CONFIG } from '../../config';
 import ScHomeSidebarNav from './ScHomeSidebarNav';
 import ScUsersSectionTabs from './ScUsersSectionTabs';
 import ScSidebarProfile from './ScSidebarProfile';
@@ -82,7 +83,7 @@ const HomeLayout = () => {
                             <select
                                 value={currentEnv}
                                 onChange={(e) => {
-                                    if (window.confirm(`Switch to ${e.target.value === 'PROD' ? 'Production' : 'Staging'}? You will be redirected.`)) {
+                                    if (window.confirm(`Switch to ${ENV_CONFIG[e.target.value]?.NAME || e.target.value}? You will be redirected.`)) {
                                         switchEnvironment(e.target.value);
                                     }
                                 }}
@@ -93,6 +94,7 @@ const HomeLayout = () => {
                                 }`}
                             >
                                 <option value="STAGE">STAGING</option>
+                            <option value="SSO">SSO STAGE</option>
                                 <option value="PROD">PRODUCTION</option>
                             </select>
                         </div>

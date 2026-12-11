@@ -2,7 +2,7 @@ import { getProjectFromPathname } from './projectPath';
 import { storageGet, storageSet } from './storage/webStorage';
 
 /** App environments (deploy targets). */
-export const APP_ENVS = { LOCAL: 'LOCAL', STAGE: 'STAGE', PROD: 'PROD' };
+export const APP_ENVS = { LOCAL: 'LOCAL', STAGE: 'STAGE', SSO: 'SSO', PROD: 'PROD' };
 
 /** Dashboard projects — each has its own API + theme per env. */
 export const PROJECTS = { EA: 'EA', SC: 'SC' };
@@ -61,6 +61,26 @@ export const ENV_CONFIG = {
         '--color-accent': '#0284c7',
         '--color-accent-hover': '#0369a1',
         '--color-bg-tertiary': '#f0f9ff',
+      },
+    },
+  },
+  // SSO stage: projection / single sign-in backends on the staging servers (own DBs).
+  SSO: {
+    NAME: 'SSO Stage',
+    EA: {
+      BASE_URL: 'https://reconnect.sso-stage-eventapp-reconnect.fairfest.in',
+      THEME: {
+        '--color-accent': '#0d9488',
+        '--color-accent-hover': '#0f766e',
+        '--color-bg-tertiary': '#f0fdfa',
+      },
+    },
+    SC: {
+      BASE_URL: 'https://sso-stage-reconnect-snapcard.fairfest.in',
+      THEME: {
+        '--color-accent': '#0891b2',
+        '--color-accent-hover': '#0e7490',
+        '--color-bg-tertiary': '#ecfeff',
       },
     },
   },

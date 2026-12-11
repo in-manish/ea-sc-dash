@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Settings, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { ENV_CONFIG } from '../config';
 
 const HomeLayout = () => {
     const { user, logout, currentEnv, switchEnvironment, currentMode, switchMode } = useAuth();
@@ -39,7 +40,7 @@ const HomeLayout = () => {
                         <select
                             value={currentEnv}
                             onChange={(e) => {
-                                if (window.confirm(`Switch to ${e.target.value === 'PROD' ? 'Production' : 'Staging'}? You will be redirected to the dashboard.`)) {
+                                if (window.confirm(`Switch to ${ENV_CONFIG[e.target.value]?.NAME || e.target.value}? You will be redirected to the dashboard.`)) {
                                     switchEnvironment(e.target.value);
                                 }
                             }}
@@ -49,6 +50,7 @@ const HomeLayout = () => {
                                 }`}
                         >
                             <option value="STAGE">STAGING</option>
+                            <option value="SSO">SSO STAGE</option>
                             <option value="PROD">PRODUCTION</option>
                         </select>
                     </div>

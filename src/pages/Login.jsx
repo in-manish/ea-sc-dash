@@ -23,6 +23,7 @@ const Login = () => {
 
     const ENV_OPTIONS = [
         { value: 'STAGE', label: 'Staging' },
+        { value: 'SSO', label: 'SSO Stage' },
         { value: 'PROD', label: 'Production' }
     ];
 
