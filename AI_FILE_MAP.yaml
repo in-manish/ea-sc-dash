@@ -235,8 +235,9 @@ tasks:
       - src/features/ManageUsers/hooks/useManageUsers.js
     notes: >
       Manage Users shows each user's SnapCard link (manage/users sc_link: linked / not_linked /
-      needs_contact / not_staff), filters by ?sc_link=linked|not_linked, and the detail panel's
-      "Link now" calls POST /manage/users/<id>/sc-link/ (single sign-in).
+      not_staff), filters by ?sc_link=linked|not_linked, and the detail panel's "Link to SnapCard"
+      posts {email | phone_number, country_code} to /manage/users/<id>/sc-link/. Name / email /
+      phone come from SnapCard (no alt email / phone); edit makes the name read-only.
   attendee_meeting_report:
     files:
       - src/features/Attendees/api/meetingReportApi.js
