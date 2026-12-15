@@ -8,7 +8,6 @@ import SnapCardLoginForm from '../features/SnapCardLogin/ui/SnapCardLoginForm';
 const ENV_OPTIONS = [
   { value: APP_ENVS.LOCAL, label: 'Local' },
   { value: APP_ENVS.STAGE, label: 'Staging' },
-  { value: APP_ENVS.SSO, label: 'SSO Stage' },
   { value: APP_ENVS.PROD, label: 'Production' },
 ];
 

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { ENV_CONFIG } from '../../config';
 import ScHomeSidebarNav from './ScHomeSidebarNav';
 import ScUsersSectionTabs from './ScUsersSectionTabs';
 import ScSidebarProfile from './ScSidebarProfile';
+import { ENV_CONFIG } from '../../config';
 
 const HomeLayout = () => {
     const { currentEnv, switchEnvironment, currentMode, switchMode } = useAuth();
@@ -93,8 +93,8 @@ const HomeLayout = () => {
                                         : 'bg-blue-500/10 text-blue-500 border-blue-500/20'
                                 }`}
                             >
+                                <option value="LOCAL">LOCAL</option>
                                 <option value="STAGE">STAGING</option>
-                            <option value="SSO">SSO STAGE</option>
                                 <option value="PROD">PRODUCTION</option>
                             </select>
                         </div>

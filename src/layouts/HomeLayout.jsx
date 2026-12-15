@@ -49,8 +49,8 @@ const HomeLayout = () => {
                                     : 'bg-blue-500/10 text-blue-500 border-blue-500/20'
                                 }`}
                         >
+                            <option value="LOCAL">LOCAL</option>
                             <option value="STAGE">STAGING</option>
-                            <option value="SSO">SSO STAGE</option>
                             <option value="PROD">PRODUCTION</option>
                         </select>
                     </div>

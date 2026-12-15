@@ -2,7 +2,7 @@ import { getProjectFromPathname } from './projectPath';
 import { storageGet, storageSet } from './storage/webStorage';
 
 /** App environments (deploy targets). */
-export const APP_ENVS = { LOCAL: 'LOCAL', STAGE: 'STAGE', SSO: 'SSO', PROD: 'PROD' };
+export const APP_ENVS = { LOCAL: 'LOCAL', STAGE: 'STAGE', PROD: 'PROD' };
 
 /** Dashboard projects — each has its own API + theme per env. */
 export const PROJECTS = { EA: 'EA', SC: 'SC' };
@@ -24,12 +24,14 @@ const STORAGE = {
 /**
  * ENV → PROJECT → { BASE_URL, THEME }
  * BASE_URL is always project-owned; never share across EA/SC.
+ * Projection / single sign-in branch: every env points at the SSO backends
+ * (LOCAL = the projection-sso Docker stack, STAGE = the SSO stage servers).
  */
 export const ENV_CONFIG = {
   LOCAL: {
     NAME: 'Local',
     EA: {
-      BASE_URL: 'http://reconnect.localhost:8000',
+      BASE_URL: 'http://reconnect.localhost:8100',
       THEME: {
         '--color-accent': '#7c3aed',
         '--color-accent-hover': '#6d28d9',
@@ -37,7 +39,7 @@ export const ENV_CONFIG = {
       },
     },
     SC: {
-      BASE_URL: 'http://localhost:8010',
+      BASE_URL: 'http://localhost:8110',
       THEME: {
         '--color-accent': '#d97706',
         '--color-accent-hover': '#b45309',
@@ -48,7 +50,7 @@ export const ENV_CONFIG = {
   STAGE: {
     NAME: 'Staging',
     EA: {
-      BASE_URL: 'https://reconnect.stage-eventapp-reconnect.fairfest.in',
+      BASE_URL: 'https://reconnect.sso-stage-eventapp-reconnect.fairfest.in',
       THEME: {
         '--color-accent': '#0f172a',
         '--color-accent-hover': '#1e293b',
@@ -56,31 +58,11 @@ export const ENV_CONFIG = {
       },
     },
     SC: {
-      BASE_URL: 'https://stage-reconnect-snapcard.fairfest.in',
+      BASE_URL: 'https://sso-stage-reconnect-snapcard.fairfest.in',
       THEME: {
         '--color-accent': '#0284c7',
         '--color-accent-hover': '#0369a1',
         '--color-bg-tertiary': '#f0f9ff',
-      },
-    },
-  },
-  // SSO stage: projection / single sign-in backends on the staging servers (own DBs).
-  SSO: {
-    NAME: 'SSO Stage',
-    EA: {
-      BASE_URL: 'https://reconnect.sso-stage-eventapp-reconnect.fairfest.in',
-      THEME: {
-        '--color-accent': '#0d9488',
-        '--color-accent-hover': '#0f766e',
-        '--color-bg-tertiary': '#f0fdfa',
-      },
-    },
-    SC: {
-      BASE_URL: 'https://sso-stage-reconnect-snapcard.fairfest.in',
-      THEME: {
-        '--color-accent': '#0891b2',
-        '--color-accent-hover': '#0e7490',
-        '--color-bg-tertiary': '#ecfeff',
       },
     },
   },

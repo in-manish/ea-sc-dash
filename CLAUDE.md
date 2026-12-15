@@ -38,7 +38,7 @@ React 19, react-router 7, Vite 7, Tailwind 3, plain JS/JSX. State via React Cont
 
 ## EA vs SC, envs, auth
 
-- `src/config.js`: `getProject()` (URL prefix `/ea` | `/sc` → legacy `?mode=` → stored `dashboard_mode` → EA) and `getEnv()` (LOCAL / STAGE / SSO / PROD, default STAGE; SSO = the projection / single sign-in stage backends).
+- `src/config.js`: `getProject()` (URL prefix `/ea` | `/sc` → legacy `?mode=` → stored `dashboard_mode` → EA) and `getEnv()` (LOCAL / STAGE / PROD, default STAGE).
 - `ENV_CONFIG[env][project].BASE_URL` — never share a base URL between EA and SC. Build URLs with `getApiUrl()`.
 - LOCAL: EA `http://reconnect.localhost:8000` (the `../EA` Docker app), SC `http://localhost:8010` (the `../EVC-web` Docker app). Override per project via `LoginLocal`.
 - Auth: `Authorization: Token <token>` built in each api file. EA login `/organizers/signin/` (+ `/organizers/verify_2fa/`), SC login `/user/login/` (`src/services/auth.js`). Sessions per project+env in `src/contexts/authSession.js`.
