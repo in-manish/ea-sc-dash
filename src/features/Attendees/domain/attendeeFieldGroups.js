@@ -1,4 +1,5 @@
 import { formatPermissionSummary } from '../../ScanLocations/domain/permissionIds';
+import { scLinkStatusHint, scLinkStatusLabel } from './scLinkStatus';
 
 /** Primitives only. Objects and arrays must not be rendered as React children. */
 export const formatDetailValue = (value) => {
@@ -71,7 +72,9 @@ export const getGroupedFields = (attendee) => {
     registrationFields.push(
         field('Upload ID', attendee.upload_id),
         field('EVC ID', attendee.evc_id),
-        field('SnapCard Linked', attendee.is_sc_linked == null ? null : (attendee.is_sc_linked ? 'Yes' : 'No'))
+        field('SnapCard Linked', attendee.is_sc_linked == null ? null : (attendee.is_sc_linked ? 'Yes' : 'No')),
+        field('SnapCard Link', [scLinkStatusLabel(attendee.sc_link_status), scLinkStatusHint(attendee.sc_link_status)]
+            .filter(Boolean).join(' \u2014 ') || null)
     );
 
     return {

@@ -1,6 +1,7 @@
 import { X } from 'lucide-react';
 import AttendeeTypeFilterChips from './AttendeeTypeFilterChips';
 import AttendeePermissionFilter from './AttendeePermissionFilter';
+import ScLinkStatusFilter from './ScLinkStatusFilter';
 
 const AttendeeFilterDrawer = ({
     isOpen,
@@ -84,6 +85,8 @@ const AttendeeFilterDrawer = ({
                         <option value="PRE_REG">Pre-Registration</option>
                     </select>
                 </div>
+
+                <ScLinkStatusFilter value={filters.sc_link_status} onChange={(value) => updateFilter('sc_link_status', value)} />
 
                 <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-2">

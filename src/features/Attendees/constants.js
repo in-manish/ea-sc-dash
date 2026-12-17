@@ -39,6 +39,7 @@ export const FILTER_PARAM_KEYS = [
     'state',
     'country',
     'is_poc',
+    'sc_link_status',
     'email_sent',
     'sms_sent',
     'check_in',

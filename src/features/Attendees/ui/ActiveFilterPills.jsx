@@ -1,5 +1,10 @@
 import { X } from 'lucide-react';
 import { pillColors } from '../constants';
+import { scLinkStatusLabel } from '../domain/scLinkStatus';
+
+// Readable chip text where the raw filter key / value is not (others: key with spaces, value as is).
+const KEY_LABELS = { sc_link_status: 'SnapCard link' };
+const VALUE_LABELS = { sc_link_status: scLinkStatusLabel };
 
 const ActiveFilterPills = ({ filters, onRemoveFilter }) => {
     if (Object.keys(filters).length === 0) return null;
@@ -37,9 +42,9 @@ const ActiveFilterPills = ({ filters, onRemoveFilter }) => {
                         className={`inline-flex items-center gap-2 py-2 px-3.5 rounded-xl text-[0.8125rem] font-semibold tracking-wide border transition-all duration-200 hover:-translate-y-px hover:shadow-md ${pillClass}`}
                     >
                         <span className="uppercase text-[0.625rem] tracking-wider opacity-60">
-                            {key.replace(/_/g, ' ')}:
+                            {KEY_LABELS[key] || key.replace(/_/g, ' ')}:
                         </span>
-                        <span>{value === 'true' ? 'Yes' : value}</span>
+                        <span>{value === 'true' ? 'Yes' : (VALUE_LABELS[key]?.(value) || value)}</span>
                         <button
                             className="flex items-center justify-center p-0.5 rounded bg-black/10 border-none transition-colors duration-200 hover:bg-black/20"
                             onClick={() => onRemoveFilter(key)}

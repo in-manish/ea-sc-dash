@@ -9,6 +9,7 @@ import {
     Loader2,
 } from 'lucide-react';
 import CopyableValue from './CopyableValue';
+import ScLinkStatusPill from './ScLinkStatusPill';
 import ObfCopyChip from './ObfCopyChip';
 import AttendeeTableRowMenu from './AttendeeTableRowMenu';
 import AttendeePermissionChips from './AttendeePermissionChips';
@@ -79,6 +80,7 @@ const AttendeeTableRow = ({
                 <div className="mt-0.5 flex flex-col gap-0.5">
                     <CopyableValue value={attendee.reg_id} label="Reg ID" />
                     <CopyableValue value={attendee.evc_id} label="EVC ID" />
+                    <ScLinkStatusPill status={attendee.sc_link_status} />
                     {/* Active Badge Check */}
                     <div className="flex items-center gap-1.5 text-[11px]">
                         <span className="text-text-tertiary">Active Badge:</span>

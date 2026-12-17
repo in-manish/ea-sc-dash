@@ -3,6 +3,16 @@
 # Skill: .agents/skills/project-map/SKILL.md — do not add a third map format.
 
 tasks:
+  attendee_sc_link_status:
+    files:
+      - src/features/Attendees/domain/scLinkStatus.js
+      - src/features/Attendees/ui/ScLinkStatusPill.jsx
+      - src/features/Attendees/ui/ScLinkStatusFilter.jsx
+      - src/features/Attendees/ui/ActiveFilterPills.jsx
+      - src/features/Attendees/domain/attendeeFieldGroups.js
+    notes: >-
+      EA sc_link_status on /attendees/search results and as a filter param: linked / pending (SnapCard
+      unreachable at create, EA links it later) / needs_review (could not link) / none (no contact).
   ar_verify_offline_payment:
     files:
       - src/features/AdditionalRequirements/api/offlinePaymentApi.js
