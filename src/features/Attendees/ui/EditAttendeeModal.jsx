@@ -1,6 +1,7 @@
 import { X, Loader2, Save } from 'lucide-react';
 import useEditAttendee from '../hooks/useEditAttendee';
 import EditAttendeeFormFields from './EditAttendeeFormFields';
+import ScAccountRemoveButton from './ScAccountRemoveButton';
 import usePermissionCodes from '../../ScanLocations/hooks/usePermissionCodes';
 
 const EditAttendeeModal = ({
@@ -16,7 +17,9 @@ const EditAttendeeModal = ({
   const {
     form,
     setField,
-    contactChoiceNeeded,
+    contactLocked,
+    removeScAccount,
+    removing,
     loading,
     saving,
     error,
@@ -31,6 +34,7 @@ const EditAttendeeModal = ({
       onSaved?.(updated);
       onClose?.();
     },
+    onUpdated: onSaved,
   });
 
   const handleSubmit = async (e) => {
@@ -87,7 +91,7 @@ const EditAttendeeModal = ({
               <EditAttendeeFormFields
                 form={form}
                 setField={setField}
-                showContactChoice={contactChoiceNeeded}
+                contactLocked={contactLocked}
                 fieldErrors={fieldErrors || {}}
                 attendeeTypes={attendeeTypes}
                 typesLoading={attendeeTypesLoading}
@@ -99,6 +103,11 @@ const EditAttendeeModal = ({
         </div>
 
         <div className="p-4 border-t border-border flex justify-end gap-3 bg-bg-secondary">
+          {contactLocked && (
+            <div className="mr-auto">
+              <ScAccountRemoveButton onRemove={removeScAccount} removing={removing} disabled={saving} />
+            </div>
+          )}
           <button
             type="button"
             className="btn btn-secondary"

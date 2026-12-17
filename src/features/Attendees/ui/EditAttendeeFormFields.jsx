@@ -1,9 +1,10 @@
 import EditAttendeeRegFields from './EditAttendeeRegFields';
-import ContactChangeChoice from './ContactChangeChoice';
 import PermissionIdPicker from '../../ScanLocations/ui/PermissionIdPicker';
 
-const inputClass = (hasError) =>
-  `w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors bg-transparent ${
+const inputClass = (hasError, readOnly = false) =>
+  `w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors ${
+    readOnly ? 'bg-bg-tertiary text-text-secondary cursor-not-allowed' : 'bg-transparent'
+  } ${
     hasError
       ? 'border-red-500 focus:ring-1 focus:ring-red-500/20'
       : 'border-border focus:border-accent focus:ring-1 focus:ring-accent/20'
@@ -15,7 +16,7 @@ const FieldError = ({ message }) =>
 const EditAttendeeFormFields = ({
   form,
   setField,
-  showContactChoice = false,
+  contactLocked = false,
   fieldErrors = {},
   attendeeTypes = [],
   typesLoading = false,
@@ -37,7 +38,8 @@ const EditAttendeeFormFields = ({
             maxLength={100}
             value={form.name}
             onChange={(e) => setField('name', e.target.value)}
-            className={inputClass(fieldErrors.name)}
+            className={inputClass(fieldErrors.name, contactLocked)}
+            readOnly={contactLocked}
           />
           <FieldError message={fieldErrors.name} />
         </div>
@@ -47,7 +49,8 @@ const EditAttendeeFormFields = ({
             type="email"
             value={form.email}
             onChange={(e) => setField('email', e.target.value)}
-            className={inputClass(fieldErrors.email)}
+            className={inputClass(fieldErrors.email, contactLocked)}
+            readOnly={contactLocked}
           />
           <FieldError message={fieldErrors.email} />
         </div>
@@ -58,7 +61,8 @@ const EditAttendeeFormFields = ({
             maxLength={4}
             value={form.country_code}
             onChange={(e) => setField('country_code', e.target.value.replace(/\D/g, ''))}
-            className={inputClass(fieldErrors.country_code)}
+            className={inputClass(fieldErrors.country_code, contactLocked)}
+            readOnly={contactLocked}
             placeholder="91"
           />
           <FieldError message={fieldErrors.country_code} />
@@ -70,7 +74,8 @@ const EditAttendeeFormFields = ({
             inputMode="numeric"
             value={form.phone_number}
             onChange={(e) => setField('phone_number', e.target.value.replace(/\D/g, ''))}
-            className={inputClass(fieldErrors.phone_number)}
+            className={inputClass(fieldErrors.phone_number, contactLocked)}
+            readOnly={contactLocked}
             placeholder="Digits only"
           />
           <FieldError message={fieldErrors.phone_number} />
@@ -86,12 +91,11 @@ const EditAttendeeFormFields = ({
           <FieldError message={fieldErrors.designation} />
         </div>
       </div>
-      {showContactChoice && (
-        <ContactChangeChoice
-          value={form.contact_change}
-          onChange={(value) => setField('contact_change', value)}
-          error={fieldErrors.contact_change}
-        />
+      {contactLocked && (
+        <p className="text-xs text-text-tertiary">
+          Name, email and phone come from the attendee&apos;s SnapCard account and are read-only here. To change
+          them, edit the SnapCard account, or remove the SnapCard account from this badge first.
+        </p>
       )}
     </section>
 

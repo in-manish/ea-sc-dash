@@ -10,8 +10,13 @@ tasks:
       - src/features/Attendees/ui/ScLinkStatusFilter.jsx
       - src/features/Attendees/ui/ActiveFilterPills.jsx
       - src/features/Attendees/domain/attendeeFieldGroups.js
+      - src/features/Attendees/ui/ScAccountRemoveButton.jsx
+      - src/features/Attendees/ui/EditAttendeeModal.jsx
+      - src/features/Attendees/hooks/useEditAttendee.js
+      - src/features/Attendees/domain/editAttendeeForm.js
     notes: >-
-      EA sc_link_status on /attendees/search results and as a filter param: linked / pending (SnapCard
+      Edit window: linked attendee's name / email / phone read-only (EA refuses changes), Remove SnapCard
+      Account = DELETE /events/:id/attendees/:uuid/sc-link/. EA sc_link_status on /attendees/search results and as a filter param: linked / pending (SnapCard
       unreachable at create, EA links it later) / needs_review (could not link) / none (no contact).
   ar_verify_offline_payment:
     files:
@@ -321,7 +326,7 @@ tasks:
       - src/features/Attendees/hooks/useAttendeeList.js
       - src/features/Attendees/ui/EditAttendeeModal.jsx
       - src/features/Attendees/ui/EditAttendeeFormFields.jsx
-      - src/features/Attendees/ui/ContactChangeChoice.jsx
+      - src/features/Attendees/ui/ScAccountRemoveButton.jsx
       - src/features/Attendees/ui/EditAttendeeRegFields.jsx
       - src/features/Attendees/ui/AttendeeDetailModal.jsx
       - src/features/Attendees/ui/AttendeesModals.jsx
@@ -334,9 +339,9 @@ tasks:
       Detail modal formats every field with formatDetailValue so objects
       (schema, attendee_type) render as text.
       Scan permissions are an id list on the attendee. [] clears them on update.
-      SnapCard-linked attendee with edited email/phone: ContactChangeChoice asks
-      same person (contact_change=correct, fixes SnapCard) or different person
-      (contact_change=relink); save is blocked until one is chosen.
+      SnapCard-linked attendee: name / email / phone read-only and sent back unchanged
+      (EA refuses changes; edit them in SnapCard). Remove SnapCard Account =
+      DELETE /events/:eventId/attendees/:uuid/sc-link/; the form then unlocks.
   attendee_csv_upload:
     files:
       - src/features/Attendees/api/attendeeUploadApi.js

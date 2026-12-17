@@ -30,8 +30,7 @@ Event attendee list, filters, WhatsApp send, attendee-type email drafts, e-badge
 - `AttendeesModals.jsx` — detail / filter / WhatsApp / SC / e-badge / create / edit / CSV upload
 - `AttendeeUploadModal.jsx` — pick CSV, dry-run validate (per-row errors/warnings, no attendees created), then upload for real; results rendered via shared `components/common/CsvUploadResultPanel.jsx`
 - `UploadsTabs.jsx` / `AttendeeUploadHistoryPanel.jsx` — event Uploads page Attendees tab
-- `EditAttendeeModal.jsx` — GET then full-body PATCH edit form
-- `ContactChangeChoice.jsx` — on a SnapCard-linked attendee whose email/phone changed: same person (`contact_change: correct`) vs different person (`relink`)
+- `EditAttendeeModal.jsx` — GET then full-body PATCH edit form. SnapCard-linked (`is_sc_linked`): name / email / phone are read-only (EA refuses changes; they are edited in SnapCard) and sent back unchanged; `ScAccountRemoveButton.jsx` ("Remove SnapCard Account", inline confirm) → `DELETE /events/:id/attendees/:uuid/sc-link/` (400 while the person has meetings in the event), then the attendee is reloaded: the form unlocks and the name becomes an editable override
 - `AttendeeDetailModal.jsx` — exhibitor portal password reset enabled when `is_poc`; field values go through `formatDetailValue` so objects never render as React children
 - `WhatsAppTemplatePreviewPane.jsx` — raw/preview pane (split from picker)
 

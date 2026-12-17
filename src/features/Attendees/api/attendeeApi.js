@@ -51,6 +51,19 @@ export const attendeeApi = {
   },
 
   /**
+   * DELETE /events/:eventId/attendees/:uuid/sc-link/ — "Remove SnapCard Account". EA refuses (400) while
+   * the person has meetings or meeting requests in this event through this badge.
+   */
+  async removeScAccount(eventId, uuid, token) {
+    const response = await fetch(
+      `${getApiUrl()}/events/${eventId}/attendees/${uuid}/sc-link/`,
+      { method: 'DELETE', headers: authHeaders(token) },
+    );
+    if (!response.ok) await throwParsed(response);
+    return response.json();
+  },
+
+  /**
    * DELETE /events/:eventId/attendees/
    * Body `users` = badge uuids. Without force_delete EA refuses badges that still
    * have linked meetings; with it, those meetings lose that badge (SET_NULL).

@@ -17,7 +17,6 @@ export function normalizeAttendeeForUi(api) {
 }
 
 /** Linked badge, changed email / phone: 'correct' = same person (fix in SnapCard), 'relink' = different person. */
-export const CONTACT_CHANGE = { CORRECT: 'correct', RELINK: 'relink' };
 
 function blankPhone(value) {
   const raw = value == null ? '' : String(value).trim();
@@ -44,18 +43,15 @@ export function attendeeToForm(api) {
     exhibitor_id: api.exhibitor_id != null ? String(api.exhibitor_id) : '',
     is_meeting_enabled: api.is_meeting_enabled !== false,
     permissions: permissionIdList(api.permissions),
-    contact_change: '',
   };
 }
 
-/** True when the attendee is linked to SnapCard and the email or phone was edited. */
-export function isLinkedContactChanged(form, baseline) {
-  if (!form || !baseline?.is_sc_linked) return false;
-  const email = String(form.email || '').trim().toLowerCase();
-  const baseEmail = String(baseline.email || '').trim().toLowerCase();
-  const phone = blankPhone(form.phone_number);
-  const basePhone = blankPhone(baseline.phone_number);
-  return (Boolean(email) && email !== baseEmail) || (Boolean(phone) && phone !== basePhone);
+/**
+ * Linked to SnapCard: name, email and phone come from the SnapCard account. EA refuses changes to them
+ * (they are edited in SnapCard, or after "Remove SnapCard Account"), so the form shows them read-only.
+ */
+export function isContactLocked(baseline) {
+  return Boolean(baseline?.is_sc_linked);
 }
 
 export function isExhibitorType(typeName) {
@@ -63,10 +59,7 @@ export function isExhibitorType(typeName) {
 }
 
 export function validateEditAttendeeForm(form, baseline) {
-  if (!String(form.name || '').trim()) return 'Name is required.';
-  if (isLinkedContactChanged(form, baseline) && !form.contact_change) {
-    return 'Email / phone changed: choose "Same person" or "Different person".';
-  }
+  if (!String(form.name || '').trim() && !isContactLocked(baseline)) return 'Name is required.';
   if (!String(form.attendee_type || '').trim()) return 'Attendee type is required.';
   if (isExhibitorType(form.attendee_type) && !nullIfEmpty(form.exhibitor_id)) {
     return 'Exhibitor ID is required for Exhibitors.';
@@ -79,17 +72,19 @@ export function validateEditAttendeeForm(form, baseline) {
  * Request attendee_type is the type name string.
  */
 export function buildAttendeePatchPayload(form, baseline) {
-  const phone = blankPhone(form.phone_number);
-  const email = nullIfEmpty(form.email);
+  // Linked: send the SnapCard values back unchanged (EA refuses changes to them).
+  const contact = isContactLocked(baseline) ? attendeeToForm(baseline) : form;
+  const phone = blankPhone(contact.phone_number);
+  const email = nullIfEmpty(contact.email);
   const exhibitorId = nullIfEmpty(form.exhibitor_id);
 
   return {
     id: baseline.id,
     uuid: baseline.uuid,
     tracking_uuid: baseline.tracking_uuid ?? baseline.uuid,
-    name: String(form.name || '').trim(),
+    name: String(contact.name || '').trim(),
     email: email ? email.toLowerCase() : null,
-    country_code: nullIfEmpty(form.country_code),
+    country_code: nullIfEmpty(contact.country_code),
     phone_number: phone,
     designation: nullIfEmpty(form.designation),
     company: nullIfEmpty(form.company),
@@ -110,6 +105,5 @@ export function buildAttendeePatchPayload(form, baseline) {
     created_at: baseline.created_at,
     modified_at: baseline.modified_at,
     permissions: permissionIdList(form.permissions),
-    ...(isLinkedContactChanged(form, baseline) ? { contact_change: form.contact_change } : {}),
   };
 }

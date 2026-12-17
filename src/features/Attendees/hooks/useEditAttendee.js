@@ -2,13 +2,13 @@ import { useState, useCallback, useEffect } from 'react';
 import { attendeeApi } from '../api/attendeeApi';
 import {
   attendeeToForm,
-  isLinkedContactChanged,
+  isContactLocked,
   buildAttendeePatchPayload,
   validateEditAttendeeForm,
   normalizeAttendeeForUi,
 } from '../domain/editAttendeeForm';
 
-export default function useEditAttendee({ eventId, uuid, token, onSaved }) {
+export default function useEditAttendee({ eventId, uuid, token, onSaved, onUpdated }) {
   const [form, setForm] = useState(null);
   const [baseline, setBaseline] = useState(null);
   const [loading, setLoading] = useState(Boolean(uuid));
@@ -16,6 +16,8 @@ export default function useEditAttendee({ eventId, uuid, token, onSaved }) {
   const [error, setError] = useState('');
   const [loadError, setLoadError] = useState('');
   const [fieldErrors, setFieldErrors] = useState(null);
+
+  const [removing, setRemoving] = useState(false);
 
   useEffect(() => {
     if (!eventId || !uuid || !token) return undefined;
@@ -45,6 +47,28 @@ export default function useEditAttendee({ eventId, uuid, token, onSaved }) {
       active = false;
     };
   }, [eventId, uuid, token]);
+
+  /**
+   * Remove SnapCard Account, then reload the attendee: the form unlocks (the name becomes an editable
+   * override) and onUpdated refreshes the list row; the window stays open.
+   */
+  const removeScAccount = useCallback(async () => {
+    setRemoving(true);
+    setError('');
+    try {
+      await attendeeApi.removeScAccount(eventId, uuid, token);
+      const data = await attendeeApi.getAttendee(eventId, uuid, token);
+      setBaseline(data);
+      setForm(attendeeToForm(data));
+      onUpdated?.(normalizeAttendeeForUi(data));
+      return true;
+    } catch (err) {
+      setError(err.message || 'Failed to remove the SnapCard account.');
+      return false;
+    } finally {
+      setRemoving(false);
+    }
+  }, [eventId, uuid, token, onUpdated]);
 
   const setField = useCallback((key, value) => {
     setForm((prev) => (prev ? { ...prev, [key]: value } : prev));
@@ -88,7 +112,9 @@ export default function useEditAttendee({ eventId, uuid, token, onSaved }) {
   return {
     form,
     setField,
-    contactChoiceNeeded: isLinkedContactChanged(form, baseline),
+    contactLocked: isContactLocked(baseline),
+    removeScAccount,
+    removing,
     loading,
     saving,
     error,
