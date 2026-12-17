@@ -51,6 +51,20 @@ export const attendeeApi = {
   },
 
   /**
+   * PATCH /events/:eventId/attendees/:uuid/sc-account/ — "Edit SnapCard Account": EA forwards the change of
+   * the linked person's name / email / phone to SnapCard. Body: only the changed fields. Returns the attendee.
+   * 400 with field errors when SnapCard refuses (verified email / phone, or owned by another person).
+   */
+  async updateScAccount(eventId, uuid, token, payload) {
+    const response = await fetch(
+      `${getApiUrl()}/events/${eventId}/attendees/${uuid}/sc-account/`,
+      { method: 'PATCH', headers: authHeaders(token), body: JSON.stringify(payload) },
+    );
+    if (!response.ok) await throwParsed(response);
+    return response.json();
+  },
+
+  /**
    * DELETE /events/:eventId/attendees/:uuid/sc-link/ — "Remove SnapCard Account". EA refuses (400) while
    * the person has meetings or meeting requests in this event through this badge.
    */

@@ -16,8 +16,6 @@ export function normalizeAttendeeForUi(api) {
   };
 }
 
-/** Linked badge, changed email / phone: 'correct' = same person (fix in SnapCard), 'relink' = different person. */
-
 function blankPhone(value) {
   const raw = value == null ? '' : String(value).trim();
   if (!raw || raw === '0') return null;

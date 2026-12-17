@@ -1,10 +1,8 @@
 import EditAttendeeRegFields from './EditAttendeeRegFields';
 import PermissionIdPicker from '../../ScanLocations/ui/PermissionIdPicker';
 
-const inputClass = (hasError, readOnly = false) =>
-  `w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors ${
-    readOnly ? 'bg-bg-tertiary text-text-secondary cursor-not-allowed' : 'bg-transparent'
-  } ${
+const inputClass = (hasError) =>
+  `w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors bg-transparent ${
     hasError
       ? 'border-red-500 focus:ring-1 focus:ring-red-500/20'
       : 'border-border focus:border-accent focus:ring-1 focus:ring-accent/20'
@@ -29,57 +27,57 @@ const EditAttendeeFormFields = ({
         Identity
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="space-y-1">
-          <label className="text-sm font-medium text-text-secondary">
-            Name <span className="text-red-500">*</span>
-          </label>
-          <input
-            type="text"
-            maxLength={100}
-            value={form.name}
-            onChange={(e) => setField('name', e.target.value)}
-            className={inputClass(fieldErrors.name, contactLocked)}
-            readOnly={contactLocked}
-          />
-          <FieldError message={fieldErrors.name} />
-        </div>
-        <div className="space-y-1">
-          <label className="text-sm font-medium text-text-secondary">Email</label>
-          <input
-            type="email"
-            value={form.email}
-            onChange={(e) => setField('email', e.target.value)}
-            className={inputClass(fieldErrors.email, contactLocked)}
-            readOnly={contactLocked}
-          />
-          <FieldError message={fieldErrors.email} />
-        </div>
-        <div className="space-y-1">
-          <label className="text-sm font-medium text-text-secondary">Country code</label>
-          <input
-            type="text"
-            maxLength={4}
-            value={form.country_code}
-            onChange={(e) => setField('country_code', e.target.value.replace(/\D/g, ''))}
-            className={inputClass(fieldErrors.country_code, contactLocked)}
-            readOnly={contactLocked}
-            placeholder="91"
-          />
-          <FieldError message={fieldErrors.country_code} />
-        </div>
-        <div className="space-y-1">
-          <label className="text-sm font-medium text-text-secondary">Phone</label>
-          <input
-            type="text"
-            inputMode="numeric"
-            value={form.phone_number}
-            onChange={(e) => setField('phone_number', e.target.value.replace(/\D/g, ''))}
-            className={inputClass(fieldErrors.phone_number, contactLocked)}
-            readOnly={contactLocked}
-            placeholder="Digits only"
-          />
-          <FieldError message={fieldErrors.phone_number} />
-        </div>
+        {!contactLocked && (
+          <>
+          <div className="space-y-1">
+            <label className="text-sm font-medium text-text-secondary">
+              Name <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              maxLength={100}
+              value={form.name}
+              onChange={(e) => setField('name', e.target.value)}
+              className={inputClass(fieldErrors.name)}
+            />
+            <FieldError message={fieldErrors.name} />
+          </div>
+          <div className="space-y-1">
+            <label className="text-sm font-medium text-text-secondary">Email</label>
+            <input
+              type="email"
+              value={form.email}
+              onChange={(e) => setField('email', e.target.value)}
+              className={inputClass(fieldErrors.email)}
+            />
+            <FieldError message={fieldErrors.email} />
+          </div>
+          <div className="space-y-1">
+            <label className="text-sm font-medium text-text-secondary">Country code</label>
+            <input
+              type="text"
+              maxLength={4}
+              value={form.country_code}
+              onChange={(e) => setField('country_code', e.target.value.replace(/\D/g, ''))}
+              className={inputClass(fieldErrors.country_code)}
+              placeholder="91"
+            />
+            <FieldError message={fieldErrors.country_code} />
+          </div>
+          <div className="space-y-1">
+            <label className="text-sm font-medium text-text-secondary">Phone</label>
+            <input
+              type="text"
+              inputMode="numeric"
+              value={form.phone_number}
+              onChange={(e) => setField('phone_number', e.target.value.replace(/\D/g, ''))}
+              className={inputClass(fieldErrors.phone_number)}
+              placeholder="Digits only"
+            />
+            <FieldError message={fieldErrors.phone_number} />
+          </div>
+          </>
+        )}
         <div className="space-y-1">
           <label className="text-sm font-medium text-text-secondary">Designation</label>
           <input
@@ -91,12 +89,6 @@ const EditAttendeeFormFields = ({
           <FieldError message={fieldErrors.designation} />
         </div>
       </div>
-      {contactLocked && (
-        <p className="text-xs text-text-tertiary">
-          Name, email and phone come from the attendee&apos;s SnapCard account and are read-only here. To change
-          them, edit the SnapCard account, or remove the SnapCard account from this badge first.
-        </p>
-      )}
     </section>
 
     <section className="space-y-4">

@@ -327,6 +327,8 @@ tasks:
       - src/features/Attendees/ui/EditAttendeeModal.jsx
       - src/features/Attendees/ui/EditAttendeeFormFields.jsx
       - src/features/Attendees/ui/ScAccountRemoveButton.jsx
+      - src/features/Attendees/ui/ScAccountSection.jsx
+      - src/features/Attendees/hooks/useScAccountEdit.js
       - src/features/Attendees/ui/EditAttendeeRegFields.jsx
       - src/features/Attendees/ui/AttendeeDetailModal.jsx
       - src/features/Attendees/ui/AttendeesModals.jsx
@@ -339,8 +341,9 @@ tasks:
       Detail modal formats every field with formatDetailValue so objects
       (schema, attendee_type) render as text.
       Scan permissions are an id list on the attendee. [] clears them on update.
-      SnapCard-linked attendee: name / email / phone read-only and sent back unchanged
-      (EA refuses changes; edit them in SnapCard). Remove SnapCard Account =
+      SnapCard-linked attendee: name / email / phone are edited in the SnapCard account
+      section (own save, PATCH /events/:eventId/attendees/:uuid/sc-account/, EA forwards to
+      SnapCard); the badge PATCH sends them back unchanged. Remove SnapCard Account =
       DELETE /events/:eventId/attendees/:uuid/sc-link/; the form then unlocks.
   attendee_csv_upload:
     files:

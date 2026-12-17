@@ -1,7 +1,7 @@
 import { X, Loader2, Save } from 'lucide-react';
 import useEditAttendee from '../hooks/useEditAttendee';
 import EditAttendeeFormFields from './EditAttendeeFormFields';
-import ScAccountRemoveButton from './ScAccountRemoveButton';
+import ScAccountSection from './ScAccountSection';
 import usePermissionCodes from '../../ScanLocations/hooks/usePermissionCodes';
 
 const EditAttendeeModal = ({
@@ -17,7 +17,9 @@ const EditAttendeeModal = ({
   const {
     form,
     setField,
+    baseline,
     contactLocked,
+    applyScAccount,
     removeScAccount,
     removing,
     loading,
@@ -82,6 +84,19 @@ const EditAttendeeModal = ({
           )}
 
           {!loading && !loadError && form && (
+            <>
+            {contactLocked && (
+              <ScAccountSection
+                eventId={eventId}
+                uuid={uuid}
+                token={token}
+                attendee={baseline}
+                onSaved={applyScAccount}
+                onRemove={removeScAccount}
+                removing={removing}
+                disabled={saving}
+              />
+            )}
             <form id="edit-attendee-form" onSubmit={handleSubmit}>
               {error && (
                 <div className="bg-red-50 text-red-800 p-3 border border-red-200 rounded-md text-sm mb-4 whitespace-pre-line">
@@ -99,15 +114,11 @@ const EditAttendeeModal = ({
                 eventPermissionsReady={!eventPermissions.loading}
               />
             </form>
+            </>
           )}
         </div>
 
         <div className="p-4 border-t border-border flex justify-end gap-3 bg-bg-secondary">
-          {contactLocked && (
-            <div className="mr-auto">
-              <ScAccountRemoveButton onRemove={removeScAccount} removing={removing} disabled={saving} />
-            </div>
-          )}
           <button
             type="button"
             className="btn btn-secondary"

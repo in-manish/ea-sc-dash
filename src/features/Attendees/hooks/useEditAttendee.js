@@ -70,6 +70,18 @@ export default function useEditAttendee({ eventId, uuid, token, onSaved, onUpdat
     }
   }, [eventId, uuid, token, onUpdated]);
 
+  /** SnapCard account saved (ScAccountSection): take its contact into the baseline; badge edits stay. */
+  const applyScAccount = useCallback((updated) => {
+    setBaseline((prev) => ({ ...prev, ...updated }));
+    setForm((prev) => {
+      if (!prev) return prev;
+      const contact = attendeeToForm(updated);
+      return { ...prev, name: contact.name, email: contact.email, country_code: contact.country_code,
+        phone_number: contact.phone_number };
+    });
+    onUpdated?.(updated);
+  }, [onUpdated]);
+
   const setField = useCallback((key, value) => {
     setForm((prev) => (prev ? { ...prev, [key]: value } : prev));
     setFieldErrors((prev) => {
@@ -112,7 +124,9 @@ export default function useEditAttendee({ eventId, uuid, token, onSaved, onUpdat
   return {
     form,
     setField,
+    baseline,
     contactLocked: isContactLocked(baseline),
+    applyScAccount,
     removeScAccount,
     removing,
     loading,
