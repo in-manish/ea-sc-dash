@@ -31,7 +31,7 @@ export default function usePermissionCodes(eventId, token, onUnauthorized, user)
     }
   };
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (fresh = false) => {
     if (!eventId || !token) {
       setCodes([]);
       setLoading(false);
@@ -40,7 +40,7 @@ export default function usePermissionCodes(eventId, token, onUnauthorized, user)
     setLoading(true);
     setError('');
     try {
-      const data = await listPermissionCodes(token, eventId);
+      const data = await listPermissionCodes(token, eventId, { fresh });
       setCodes(parsePermissionCodes(data));
     } catch (err) {
       setCodes([]);
@@ -115,7 +115,7 @@ export default function usePermissionCodes(eventId, token, onUnauthorized, user)
     clearNotice: () => setNotice(''),
     clearError: () => setError(''),
     canEdit,
-    refresh: load,
+    refresh: () => load(true),
     createCode,
     updateCode,
     removeCode,
