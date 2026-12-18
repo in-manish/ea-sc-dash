@@ -16,6 +16,7 @@ const AttendeeFilterDrawer = ({
     attendeeTypesLoading = false,
     eventId,
     token,
+    showScLinkFilter = true,
 }) => (
     <div
         className={`fixed inset-0 bg-black/40 backdrop-blur-[2px] z-[1100] transition-opacity duration-300 ${isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
@@ -86,7 +87,9 @@ const AttendeeFilterDrawer = ({
                     </select>
                 </div>
 
-                <ScLinkStatusFilter value={filters.sc_link_status} onChange={(value) => updateFilter('sc_link_status', value)} />
+                {showScLinkFilter && (
+                    <ScLinkStatusFilter value={filters.sc_link_status} onChange={(value) => updateFilter('sc_link_status', value)} />
+                )}
 
                 <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-2">

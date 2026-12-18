@@ -33,6 +33,12 @@ export const scLinkStatusLabel = (status) => LABELS[status] || null;
 
 export const scLinkStatusHint = (status) => HINTS[status] || null;
 
+/**
+ * True when the backend sends `sc_link_status` in the attendee list (EA branch with the ea_attendees index).
+ * Older EA branches do not, so the dashboard hides the SnapCard link filter there.
+ */
+export const listHasScLinkStatus = (attendees = []) => attendees.some((attendee) => attendee?.sc_link_status != null);
+
 /** True for the statuses the organizer should notice in the list (pending, needs review). */
 export const isScLinkAttention = (status) =>
     status === SC_LINK_STATUS.PENDING || status === SC_LINK_STATUS.NEEDS_REVIEW;

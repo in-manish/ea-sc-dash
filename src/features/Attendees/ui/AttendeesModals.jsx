@@ -5,6 +5,7 @@ import ScSyncErrorModal from './ScSyncErrorModal';
 import EBadgeResultModal from './EBadgeResultModal';
 import AttendeeMatchmakingAnswers from '../../Matchmaking/ui/AttendeeMatchmakingAnswers';
 import CreateAttendeeModal from '../../../components/attendees/CreateAttendeeModal';
+import { listHasScLinkStatus } from '../domain/scLinkStatus';
 import EditAttendeeModal from './EditAttendeeModal';
 import AttendeeUploadModal from './AttendeeUploadModal';
 
@@ -61,6 +62,7 @@ const AttendeesModals = ({
             attendeeTypesLoading={attendeeTypesLoading}
             eventId={selectedEvent?.id}
             token={token}
+            showScLinkFilter={listHasScLinkStatus(list.attendees) || !!filtersApi.filters.sc_link_status}
         />
 
         <WhatsAppSendModal
