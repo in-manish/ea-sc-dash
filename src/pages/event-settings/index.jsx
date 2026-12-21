@@ -487,6 +487,12 @@ const EventSettings = () => {
             });
             return;
         }
+        const tradeVisitorAmount = eventData.trade_visitor_invitee_amount;
+        if (tradeVisitorAmount !== '' && tradeVisitorAmount != null && !(Number(tradeVisitorAmount) >= 0)) {
+            setIsSaving(false);
+            setMessage({ type: 'error', text: 'Trade Visitor Invite Amount must be 0 or more.' });
+            return;
+        }
         const invalidAmountIndex = inviteeLinks.findIndex(item => (
             item.amount !== '' && item.amount != null && !(Number(item.amount) >= 0)
         ));

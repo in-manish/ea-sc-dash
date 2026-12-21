@@ -41,6 +41,25 @@ const ComplimentaryInviteeLinks = ({
                 />
             </FormField>
 
+            <FormField
+                label="Trade Visitor Invite Amount"
+                description="Sent to the survey with each trade visitor invitee. Leave empty to send no amount."
+            >
+                <input
+                    type="number"
+                    name="trade_visitor_invitee_amount"
+                    value={eventData.trade_visitor_invitee_amount ?? ''}
+                    onChange={handleInputChange}
+                    className={getInputClass(
+                        'trade_visitor_invitee_amount',
+                        isFieldModified('trade_visitor_invitee_amount')
+                    )}
+                    placeholder="e.g. 500"
+                    min={0}
+                    step="any"
+                />
+            </FormField>
+
             {links.map((item, index) => (
                 <ComplimentaryInviteeLinkItem
                     key={index}
