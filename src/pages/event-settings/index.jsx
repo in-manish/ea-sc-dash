@@ -186,6 +186,9 @@ const EventSettings = () => {
             is_complementary: !!item.is_complementary,
             is_active: item.is_active !== false,
         };
+        if (item.amount !== '' && item.amount != null) {
+            next.amount = Number(item.amount);
+        }
         if (item.limit_mode === 'fixed') {
             next.limit_mode = 'fixed';
             if (item.invitee_limit !== '' && item.invitee_limit != null) {
@@ -215,7 +218,8 @@ const EventSettings = () => {
                         is_complementary: true,
                         is_active: true,
                         limit_mode: 'fixed',
-                        invitee_limit: ''
+                        invitee_limit: '',
+                        amount: ''
                     }
                 ]
             };
@@ -480,6 +484,17 @@ const EventSettings = () => {
             setMessage({
                 type: 'error',
                 text: `Complimentary Invitee Link #${missingTitleIndex + 1}: Title is required.`
+            });
+            return;
+        }
+        const invalidAmountIndex = inviteeLinks.findIndex(item => (
+            item.amount !== '' && item.amount != null && !(Number(item.amount) >= 0)
+        ));
+        if (invalidAmountIndex !== -1) {
+            setIsSaving(false);
+            setMessage({
+                type: 'error',
+                text: `Complimentary Invitee Link #${invalidAmountIndex + 1}: Amount must be 0 or more.`
             });
             return;
         }

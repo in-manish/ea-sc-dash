@@ -121,6 +121,20 @@ const ComplimentaryInviteeLinkItem = ({
                     </FormField>
                 </div>
 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <FormField label="Amount" description="Sent to the survey with each invitee from this link. Leave empty to send no amount.">
+                        <input
+                            type="number"
+                            value={item.amount ?? ''}
+                            onChange={(e) => handleInviteeLinkChange(index, 'amount', e.target.value === '' ? '' : Number(e.target.value))}
+                            className={getLinkInputClass('amount')}
+                            placeholder="e.g. 500"
+                            min={0}
+                            step="any"
+                        />
+                    </FormField>
+                </div>
+
                 <div className="mt-4">
                     <SettingsToggleRow
                         title="Complementary"
